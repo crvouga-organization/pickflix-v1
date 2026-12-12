@@ -9,8 +9,6 @@ on:
 permissions:
   contents: read
   packages: write
-  id-token: write
-  pull-requests: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -22,7 +20,7 @@ jobs:
 
   pickflix:
     needs: validate
-    uses: crvouga-organization/personal/.github/workflows/ci.yml@main
+    uses: crvouga-organization/personal/.github/workflows/publish.yml@main
     secrets:
       DEPLOY_DISPATCH_TOKEN: ${{ secrets.DEPLOY_DISPATCH_TOKEN }}
       CALLER_GITHUB_TOKEN: ${{ github.token }}

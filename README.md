@@ -8,7 +8,7 @@ Production: https://pickflix.chrisvouga.dev
 ## Ownership and hosting
 
 This repository owns application code, database migrations, the production image,
-validation, its hosting manifest and its secrets. `platform.json` declares the
+validation, its hosting manifest and its secrets. `hosting.json` declares the
 `pickflix` Railway service (hostname, port, health path, plain configuration and
 the secret names it receives). `.github/workflows/deploy.yml` runs Pickflix's
 `Required` check on every push to `master`, then calls the platform's reusable

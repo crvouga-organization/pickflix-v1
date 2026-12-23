@@ -1,0 +1,29 @@
+{
+  "services": {
+    "pickflix": {
+      "build": {
+        "dockerfile": "./Dockerfile",
+        "context": "."
+      },
+      "hostname": "pickflix.chrisvouga.dev",
+      "port": 9000,
+      "health_path": "/health",
+      "env": {
+        "PORT": "9000",
+        "NODE_ENV": "production",
+        "REPOSITORY_IMPLEMENTATION": "postgres",
+        "EMAIL_FROM": "Pickflix <noreply@resend.chrisvouga.dev>"
+      },
+      "secrets": [
+        "TMDB_API_READ_ACCESS_TOKEN",
+        "YOUTUBE_API_KEY",
+        "PICKFLIX_SECRET",
+        "PICKFLIX_SESSION_SECRET",
+        "RESEND_API_KEY"
+      ],
+      "platform": [
+        "DATABASE_URL"
+      ]
+    }
+  }
+}

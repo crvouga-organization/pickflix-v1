@@ -8,12 +8,29 @@ Production: https://pickflix.chrisvouga.dev
 ## Ownership and hosting
 
 This repository owns application code, database migrations, the production image,
-validation and its publisher workflow. The shared platform at
-[crvouga/workspace](https://github.com/crvouga/personal) provides the database,
-Railway hosting, domain/DNS, secret delivery and generic repository policy.
-The publisher calls the platform's reusable image build/deploy workflow after
-Pickflix's `Required` check passes. The platform must not overwrite this workflow
-or reconcile the application's tables.
+validation, its hosting manifest and its secrets. `platform.json` declares the
+`pickflix` Railway service (hostname, port, health path, plain configuration and
+the secret names it receives). `.github/workflows/deploy.yml` runs Pickflix's
+`Required` check on every push to `master`, then calls the platform's reusable
+[app workflow](https://github.com/crvouga-organization/personal/blob/main/packages/infra/app/README.md),
+which builds the image and applies this repository's own OpenTofu state. Redeploy
+the current `master` with `gh workflow run deploy.yml`.
+
+The shared platform at
+[crvouga-organization/personal](https://github.com/crvouga-organization/personal)
+provides the database, Railway hosting, domain/DNS and secret delivery; it knows
+nothing Pickflix-specific and must not reconcile the application's tables.
+
+Secrets live in this repository's own Vault documents
+`secret/apps/crvouga-organization/pickflix-v1/{dev,prd}`. Production reads
+`TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`, `PICKFLIX_SECRET`,
+`PICKFLIX_SESSION_SECRET` and `RESEND_API_KEY` from `.../prd`; `DATABASE_URL`
+comes from the platform's `secret/platform/prd`. Change a value with an operator
+Vault login, then redeploy:
+
+```sh
+vault kv patch -mount=secret apps/crvouga-organization/pickflix-v1/prd NAME=-
+```
 
 ## Database migrations
 
@@ -49,7 +66,7 @@ Provide runtime variables without committing values:
 - `TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`
 - `RESEND_API_KEY`; `EMAIL_FROM` must use a verified Resend domain.
 - `PICKFLIX_SECRET`, `PICKFLIX_SESSION_SECRET`: independent app/session secrets,
-  delivered through the platform's generic secret registry.
+  kept in this repository's Vault documents (see above).
 - `NODE_ENV=production`, `PORT=9000`, `REPOSITORY_IMPLEMENTATION=postgres`
 
 Development and unit tests retain their disposable database setup helpers.

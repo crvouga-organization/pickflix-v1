@@ -3,7 +3,7 @@ import {
   ListItem,
   ListItemSecondaryAction,
   ListItemText,
-  Paper
+  Paper,
 } from "@material-ui/core";
 import UnfoldMoreIcon from "@material-ui/icons/UnfoldMore";
 import React, { useEffect } from "react";
@@ -22,7 +22,7 @@ export default ({
   const videoState = useVideoState();
   const { open, isOpen, close } = useModal("MovieVideo");
 
-  const videoResults = videos?.results ?? []
+  const videoResults = videos?.results ?? [];
 
   useEffect(() => {
     videoState.setPlaylist(videoResults);

@@ -63,7 +63,7 @@ const mapEntityKeyToRowKey = (key: keyof Permission): keyof PermissionRow => {
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<Permission>
+  entity: Partial<Permission>,
 ): Partial<PermissionRow> => {
   return {
     id: entity.id,
@@ -85,7 +85,8 @@ const mapRowToEntity = (row: PermissionRow): Permission => {
 };
 
 export class PermissionRepositoryPostgres
-  implements IPermissionRepository, IPostgresRespository {
+  implements IPermissionRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<
     PermissionId,
     Permission,

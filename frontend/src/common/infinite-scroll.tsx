@@ -31,7 +31,7 @@ export const InfiniteScrollBottom = ({
 export const useInfiniteQueryPagination = <Result,>(
   queryKey: QueryKey,
   queryFn: ({ lastPage }: { lastPage: number }) => Promise<Paginated<Result>>,
-  queryConfig?: InfiniteQueryConfig<Paginated<Result>>
+  queryConfig?: InfiniteQueryConfig<Paginated<Result>>,
 ) => {
   const query = useInfiniteQuery(
     queryKey,
@@ -49,7 +49,7 @@ export const useInfiniteQueryPagination = <Result,>(
         }
       },
       ...queryConfig,
-    }
+    },
   );
 
   const [fetchMoreRef, inView] = useInView();

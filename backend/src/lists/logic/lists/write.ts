@@ -12,7 +12,7 @@ export async function addList(this: ListLogic, partialList: PartialList) {
 
 export async function removeList(
   this: ListLogic,
-  { listId, userId }: { listId: ListId; userId: UserId }
+  { listId, userId }: { listId: ListId; userId: UserId },
 ): Promise<void> {
   if (await this.isOwner({ listId, userId })) {
     await this.listRepository.remove(listId);
@@ -32,7 +32,7 @@ export async function editList(
       title?: string;
       description?: string;
     };
-  }
+  },
 ) {
   if (!(await this.isEditorOrOwner({ userId, listId }))) {
     throw new Error("User not allowed to edit list");

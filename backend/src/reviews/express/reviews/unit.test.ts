@@ -30,7 +30,7 @@ describe("/api/reviews", () => {
     expect(before.body.results).toHaveLength(0);
     expect(after.body.results).toHaveLength(1);
     expect(after.body.results[0].review).toEqual(
-      expect.objectContaining(posted.body)
+      expect.objectContaining(posted.body),
     );
   });
 
@@ -51,7 +51,7 @@ describe("/api/reviews", () => {
       expect.objectContaining({
         content: "cool movie",
         mediaId,
-      })
+      }),
     );
     done();
   });

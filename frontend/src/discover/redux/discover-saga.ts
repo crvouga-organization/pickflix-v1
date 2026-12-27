@@ -15,22 +15,22 @@ export const getMovieGenreTagsById = async () => {
         ...genre,
       },
     }),
-    {}
+    {},
   );
   return movieGenreTagsById;
 };
 
 export function* discoverMovieSaga() {
   const movieGenreTagsById: { [id: string]: IDiscoverTag } = yield call(
-    getMovieGenreTagsById
+    getMovieGenreTagsById,
   );
   const tagsById: { [id: string]: IDiscoverTag } = yield select(
-    discoverTags.selectors.tagsById
+    discoverTags.selectors.tagsById,
   );
   yield put(
     discoverTags.actions.setTagsById({
       ...movieGenreTagsById,
       ...tagsById,
-    })
+    }),
   );
 }

@@ -89,16 +89,10 @@ export default () => {
     return <LoadingPage />;
   }
 
-  const {
-    credits,
-    images,
-    videos,
-    releaseDates,
-    keywords,
-    ...details
-  } = query.data;
+  const { credits, images, videos, releaseDates, keywords, ...details } =
+    query.data;
 
-  const videoResults = videos?.results ?? []
+  const videoResults = videos?.results ?? [];
 
   return (
     <Page>
@@ -133,12 +127,13 @@ export default () => {
           <VideoPlayer videos={videos} />
         </Container>
       ) : (
-        <Container
-          disableGutters
-          maxWidth="md"
-        >
-          <AspectRatio ratio={[16, 9]} >
-            <img width={"100%"} height={"100%"} src={makeImageUrl(1000, details)} />
+        <Container disableGutters maxWidth="md">
+          <AspectRatio ratio={[16, 9]}>
+            <img
+              width={"100%"}
+              height={"100%"}
+              src={makeImageUrl(1000, details)}
+            />
           </AspectRatio>
         </Container>
       )}

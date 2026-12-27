@@ -22,7 +22,7 @@ export const makeUserFake = (
         emailAddress?: string;
         displayName?: string;
       }
-    | Partial<User>
+    | Partial<User>,
 ): User => {
   return castUser({
     ...makeUser({

@@ -24,8 +24,8 @@ export const useAuthenticationMiddleware =
           } catch (error) {
             callback(error);
           }
-        }
-      )
+        },
+      ),
     );
 
     passport.serializeUser((user: User, callback) => {

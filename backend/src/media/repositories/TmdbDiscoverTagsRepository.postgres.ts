@@ -49,7 +49,7 @@ const table: IPostgresTable<TmdbDiscoverTagsRow> = {
 };
 
 const mapEntityKeyToRowKey = (
-  key: keyof TmdbDiscoverTags
+  key: keyof TmdbDiscoverTags,
 ): keyof TmdbDiscoverTagsRow => {
   switch (key) {
     case "id":
@@ -70,7 +70,7 @@ const mapEntityKeyToRowKey = (
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<TmdbDiscoverTags>
+  entity: Partial<TmdbDiscoverTags>,
 ): Partial<TmdbDiscoverTagsRow> => {
   return {
     id: entity.id,
@@ -92,7 +92,8 @@ const mapRowToEntity = (row: TmdbDiscoverTagsRow): TmdbDiscoverTags => {
 };
 
 export class TmdbDiscoverTagsRepositoryPostgres
-  implements ITmdbDiscoverTagsRepository, IPostgresRespository {
+  implements ITmdbDiscoverTagsRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<
     TmdbDiscoverTagsId,
     TmdbDiscoverTags,
@@ -119,7 +120,7 @@ export class TmdbDiscoverTagsRepositoryPostgres
 
   async find(
     spec: Partial<TmdbDiscoverTags>,
-    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>
+    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>,
   ) {
     return await this.repository.find([spec], options);
   }

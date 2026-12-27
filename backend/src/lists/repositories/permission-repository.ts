@@ -17,7 +17,7 @@ export class PermissionRepositoryHashMap implements IPermissionRepository {
 
   constructor() {
     this.repository = new GenericRepositoryHashMap<PermissionId, Permission>(
-      {}
+      {},
     );
   }
 
@@ -43,7 +43,7 @@ export class PermissionRepositoryFileSystem implements IPermissionRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<PermissionId, Permission>(
-      filePath
+      filePath,
     );
   }
 

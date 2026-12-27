@@ -69,7 +69,7 @@ export const postReviewVote = async ({
     `/api/reviews/${reviewId}/review-votes`,
     {
       voteValue,
-    }
+    },
   );
   return data;
 };

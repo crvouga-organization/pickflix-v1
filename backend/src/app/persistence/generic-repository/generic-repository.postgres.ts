@@ -36,7 +36,8 @@ DOCS: http://knexjs.org/
 */
 
 export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
-  implements IGenericRepository<I, Entity>, IPostgresRespository {
+  implements IGenericRepository<I, Entity>, IPostgresRespository
+{
   database: IPostgresDatabase;
   tableName: string;
   //
@@ -45,7 +46,7 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
   mapEntityKeyToRowKey: (key: keyof Entity) => keyof Row;
   //
   queryOptionsToKnexQueryOptions: (
-    options?: GenericRepositoryQueryOptions<Entity>
+    options?: GenericRepositoryQueryOptions<Entity>,
   ) => KnexQueryOptions<Row>;
 
   constructor({
@@ -70,7 +71,7 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
 
     //
     this.queryOptionsToKnexQueryOptions = (
-      options?: GenericRepositoryQueryOptions<Entity>
+      options?: GenericRepositoryQueryOptions<Entity>,
     ): {
       orderBy: { column: keyof Row; order: "asc" | "desc" }[];
       offset: number;
@@ -103,7 +104,7 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
 
   async find(
     specs: GenericRepositoryQuerySpec<Entity>,
-    options?: GenericRepositoryQueryOptions<Entity>
+    options?: GenericRepositoryQueryOptions<Entity>,
   ): Promise<Entity[]> {
     const cleanedSpecs = cleanEntitySpec(specs);
 
@@ -111,9 +112,8 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
       return [];
     }
 
-    const { limit, offset, orderBy } = this.queryOptionsToKnexQueryOptions(
-      options
-    );
+    const { limit, offset, orderBy } =
+      this.queryOptionsToKnexQueryOptions(options);
 
     const sql = queryBuilder(this.tableName)
       .where((builder) => {
@@ -137,11 +137,10 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
   async search<K extends keyof Entity>(
     query: string,
     keys: K[],
-    options?: GenericRepositoryQueryOptions<Entity>
+    options?: GenericRepositoryQueryOptions<Entity>,
   ): Promise<Entity[]> {
-    const { limit, offset, orderBy } = this.queryOptionsToKnexQueryOptions(
-      options
-    );
+    const { limit, offset, orderBy } =
+      this.queryOptionsToKnexQueryOptions(options);
 
     const sql = queryBuilder<Row>(this.tableName)
       .where((builder) => {
@@ -176,8 +175,8 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
         for (const spec of specs) {
           builder.orWhere(
             removeNullOrUndefinedEntries(
-              this.mapPartialEntityToPartialRow(spec)
-            )
+              this.mapPartialEntityToPartialRow(spec),
+            ),
           );
         }
       })
@@ -192,7 +191,7 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
 
   async add(entities: Entity[]) {
     const rows = entities.map((entity) =>
-      this.mapPartialEntityToPartialRow(entity)
+      this.mapPartialEntityToPartialRow(entity),
     );
 
     const sql = queryBuilder(this.tableName).insert(rows).toQuery();
@@ -206,8 +205,8 @@ export class GenericRepositoryPostgres<I, Entity extends Identifiable<I>, Row>
         for (const spec of specs) {
           builder.orWhere(
             removeNullOrUndefinedEntries(
-              this.mapPartialEntityToPartialRow(spec)
-            )
+              this.mapPartialEntityToPartialRow(spec),
+            ),
           );
         }
       })

@@ -32,7 +32,7 @@ export default ({ movie, onClick }: Props) => {
             3,
             movie.backdropPath
               ? { backdropPath: movie.backdropPath }
-              : { posterPath: movie.posterPath }
+              : { posterPath: movie.posterPath },
           )}
         />
       </CardActionArea>

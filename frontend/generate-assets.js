@@ -32,7 +32,7 @@ const generateAssets = async () => {
         log: false,
         iconOnly: true,
         pathOverride: "assets",
-      }
+      },
     ),
     //
     pwaAssetGenerator.generateImages(
@@ -43,7 +43,7 @@ const generateAssets = async () => {
         log: false,
         splashOnly: true,
         pathOverride: "assets",
-      }
+      },
     ),
   ]);
 
@@ -65,7 +65,7 @@ const generateAssets = async () => {
   fs.writeFileSync(
     "./public/manifest.json",
     JSON.stringify(webManifest, null, 2),
-    {}
+    {},
   );
 
   console.log("generated web manifest");

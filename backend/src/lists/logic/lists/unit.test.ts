@@ -42,22 +42,21 @@ describe("list logic", () => {
       },
     ]);
 
-    const listsFromMediaIdAndUserId = await listLogic.getListsFromMediaIdAndUserId(
-      {
+    const listsFromMediaIdAndUserId =
+      await listLogic.getListsFromMediaIdAndUserId({
         userId: user.id,
         mediaId: mediaId,
-      }
-    );
+      });
 
     expect(listsFromMediaIdAndUserId).toContainEqual(
-      expect.objectContaining({ id: list1.id })
+      expect.objectContaining({ id: list1.id }),
     );
     expect(listsFromMediaIdAndUserId).toContainEqual(
-      expect.objectContaining({ id: list3.id })
+      expect.objectContaining({ id: list3.id }),
     );
     //
     expect(listsFromMediaIdAndUserId).not.toContainEqual(
-      expect.objectContaining({ id: list2.id })
+      expect.objectContaining({ id: list2.id }),
     );
   });
 
@@ -96,7 +95,7 @@ describe("list logic", () => {
     });
 
     expect(after).toEqual(
-      expect.arrayContaining([expect.objectContaining(list2)])
+      expect.arrayContaining([expect.objectContaining(list2)]),
     );
   });
   it("gets same list by ownerId or listId", async () => {
@@ -128,7 +127,7 @@ describe("list logic", () => {
     });
 
     expect(await listLogic.aggergateList(list1)).toStrictEqual(
-      await listLogic.aggergateList(list2)
+      await listLogic.aggergateList(list2),
     );
   });
 

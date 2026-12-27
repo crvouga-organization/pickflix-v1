@@ -1,4 +1,4 @@
-import {User} from '../../src/users/models/make-user';
+import { User } from "../../src/users/models/make-user";
 
 type AppUser = User;
 

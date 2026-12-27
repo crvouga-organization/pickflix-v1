@@ -19,24 +19,30 @@ export const migrateDatabase = async (pool: Pool) => {
       applied_at timestamptz NOT NULL DEFAULT now()
     )`);
     const history = await client.query<{ name: string; checksum: string }>(
-      "SELECT name, checksum FROM pickflix.schema_migrations"
+      "SELECT name, checksum FROM pickflix.schema_migrations",
     );
-    const applied = new Map(history.rows.map(row => [row.name, row.checksum]));
-    const files = readdirSync(directory).filter(name => /^\d{3}-.+\.sql$/.test(name)).sort();
+    const applied = new Map(
+      history.rows.map((row) => [row.name, row.checksum]),
+    );
+    const files = readdirSync(directory)
+      .filter((name) => /^\d{3}-.+\.sql$/.test(name))
+      .sort();
     for (const name of Array.from(applied.keys())) {
-      if (!files.includes(name)) throw new Error(`Missing applied migration: ${name}`);
+      if (!files.includes(name))
+        throw new Error(`Missing applied migration: ${name}`);
     }
     for (const name of files) {
       const sql = readFileSync(resolve(directory, name), "utf8");
       const checksum = createHash("sha256").update(sql).digest("hex");
       if (applied.has(name)) {
-        if (applied.get(name) !== checksum) throw new Error(`Changed applied migration: ${name}`);
+        if (applied.get(name) !== checksum)
+          throw new Error(`Changed applied migration: ${name}`);
         continue;
       }
       await client.query(sql);
       await client.query(
         "INSERT INTO pickflix.schema_migrations (name, checksum) VALUES ($1, $2)",
-        [name, checksum]
+        [name, checksum],
       );
     }
     await client.query("COMMIT");

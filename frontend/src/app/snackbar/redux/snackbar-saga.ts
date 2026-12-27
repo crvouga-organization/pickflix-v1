@@ -8,7 +8,7 @@ export function* snackbarSaga() {
   yield put(snackbar.actions.setIsOpen(false));
   yield takeLatest(snackbar.actions.display, function* ({ payload: newProps }) {
     const isOpen: ReturnType<typeof snackbar.selectors.isOpen> = yield select(
-      snackbar.selectors.isOpen
+      snackbar.selectors.isOpen,
     );
 
     if (isOpen) {

@@ -15,7 +15,7 @@ export default ({ loading, children }: Props) => {
     () => getTmdbConfiguration(),
     {
       staleTime: Infinity,
-    }
+    },
   );
 
   useEffect(() => {

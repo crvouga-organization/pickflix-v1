@@ -80,7 +80,7 @@ export type GetSearchParams = {
 
 export const getSearchMulti = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<PersonResult | MovieResult | TvResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<PersonResult | MovieResult | TvResult>();
@@ -91,7 +91,7 @@ export const getSearchMulti = async (
     {
       ...config,
       params,
-    }
+    },
   );
 
   return {
@@ -120,7 +120,7 @@ export const getSearchMulti = async (
 
 export const getSearchPerson = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<PersonResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<PersonResult>();
@@ -130,7 +130,7 @@ export const getSearchPerson = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return {
     ...data,
@@ -143,7 +143,7 @@ export const getSearchPerson = async (
 
 export const getSearchMovie = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<MovieResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<MovieResult>();
@@ -153,7 +153,7 @@ export const getSearchMovie = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return {
     ...data,
@@ -166,7 +166,7 @@ export const getSearchMovie = async (
 
 export const getSearchUsers = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<UserResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<UserResult>();
@@ -176,7 +176,7 @@ export const getSearchUsers = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return {
     ...data,
@@ -189,7 +189,7 @@ export const getSearchUsers = async (
 
 export const getSearchKeyword = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<KeywordResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<KeywordResult>();
@@ -199,7 +199,7 @@ export const getSearchKeyword = async (
     {
       ...config,
       params,
-    }
+    },
   );
 
   return {
@@ -213,7 +213,7 @@ export const getSearchKeyword = async (
 
 export const getSearchCompany = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<CompanyResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<CompanyResult>();
@@ -223,7 +223,7 @@ export const getSearchCompany = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return {
     ...data,
@@ -236,7 +236,7 @@ export const getSearchCompany = async (
 
 export const getSearchAll = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<UserResult | MovieResult | PersonResult | TvResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<
@@ -254,7 +254,7 @@ export const getSearchAll = async (
     params.query,
     {
       keys: ["username", "displayName", "title", "name"],
-    }
+    },
   );
 
   return {
@@ -314,7 +314,7 @@ export const useQuerySearchResults = ({
           return getSearchUsers(params);
       }
       return getSearchAll(params);
-    }
+    },
   );
 };
 
@@ -332,7 +332,7 @@ export const useQuerySearchUsers = (params: {
         query: searchQuery,
       };
       return getSearchUsers(params);
-    }
+    },
   );
 };
 
@@ -350,6 +350,6 @@ export const useQuerySearchMovies = (params: {
         query: searchQuery,
       };
       return getSearchMovie(params);
-    }
+    },
   );
 };

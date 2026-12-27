@@ -112,38 +112,38 @@ describe("list permission logic", () => {
       await listLogic.isOwner({
         listId,
         userId: ownerId,
-      })
+      }),
     ).toEqual(true);
     expect(
       await listLogic.isOwner({
         listId,
         userId: editorId,
-      })
+      }),
     ).toEqual(false);
     expect(
       await listLogic.isOwner({
         listId,
         userId: someUserId,
-      })
+      }),
     ).toEqual(false);
 
     expect(
       await listLogic.isEditor({
         listId,
         userId: ownerId,
-      })
+      }),
     ).toEqual(false);
     expect(
       await listLogic.isEditor({
         listId,
         userId: editorId,
-      })
+      }),
     ).toEqual(true);
     expect(
       await listLogic.isEditor({
         listId,
         userId: someUserId,
-      })
+      }),
     ).toEqual(false);
   });
 
@@ -172,7 +172,7 @@ describe("list permission logic", () => {
         listId: list.id,
       })
       .then((lists) =>
-        Promise.all(lists.map((list) => listLogic.aggergateList(list)))
+        Promise.all(lists.map((list) => listLogic.aggergateList(list))),
       );
 
     await listLogic.transferOwnership({
@@ -186,7 +186,7 @@ describe("list permission logic", () => {
         listId: list.id,
       })
       .then((lists) =>
-        Promise.all(lists.map((list) => listLogic.aggergateList(list)))
+        Promise.all(lists.map((list) => listLogic.aggergateList(list))),
       );
 
     expect(before.owner).toEqual(owner);

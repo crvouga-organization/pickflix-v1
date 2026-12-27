@@ -49,13 +49,8 @@ export const HorizontalSnapScroll = ({
   const classes = useStyles();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("xs"));
-  const {
-    leftDisabled,
-    scrollLeft,
-    rightDisabled,
-    scrollRight,
-    ref,
-  } = controller;
+  const { leftDisabled, scrollLeft, rightDisabled, scrollRight, ref } =
+    controller;
 
   const component = (
     <div ref={ref} className={classes.scrollContainer}>

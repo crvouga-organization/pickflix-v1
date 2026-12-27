@@ -23,13 +23,8 @@ export type ResetPasswordTokenData = {
 };
 
 const castResetPasswordTokenData = (obj: any): ResetPasswordTokenData => {
-  const {
-    createdAt,
-    passwordVerifiedAt,
-    passwordHash,
-    emailAddress,
-    userId,
-  } = obj;
+  const { createdAt, passwordVerifiedAt, passwordHash, emailAddress, userId } =
+    obj;
 
   if (
     createdAt &&
@@ -82,7 +77,7 @@ export const makeResetPasswordToken = ({
       passwordHash: passwordCredential.passwordHash,
       emailAddress: user.emailAddress,
       userId: user.id,
-    })
+    }),
   );
 };
 

@@ -30,7 +30,7 @@ export const ToggleListItemActionBar = (props: ToggleListItemFormProps) => {
 
   useListener(eventEmitterToggleForm, "added", ({ listId }) => {
     const autoList = autoLists.find(
-      (autoList) => autoList.autoList.id === listId
+      (autoList) => autoList.autoList.id === listId,
     );
     if (autoList) {
       snackbar.display({
@@ -42,7 +42,7 @@ export const ToggleListItemActionBar = (props: ToggleListItemFormProps) => {
 
   useListener(eventEmitterToggleForm, "removed", ({ listId }) => {
     const autoList = autoLists.find(
-      (autoList) => autoList.autoList.id === listId
+      (autoList) => autoList.autoList.id === listId,
     );
     if (autoList) {
       snackbar.display({
@@ -55,7 +55,7 @@ export const ToggleListItemActionBar = (props: ToggleListItemFormProps) => {
     <React.Fragment>
       {AUTO_LIST_KEY_ORDER.map((autoListKey) => {
         const autoList = autoLists.find(
-          (autoList) => autoList.autoList.key === autoListKey
+          (autoList) => autoList.autoList.key === autoListKey,
         );
 
         if (!autoList) {

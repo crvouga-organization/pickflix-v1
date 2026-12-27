@@ -86,7 +86,7 @@ const makeGetUsersQueryKey = (params: GetUsersParams) => ["users", params];
 
 export const useQueryUsers = (
   params: GetUsersParams,
-  config?: QueryConfig<GetUsersData>
+  config?: QueryConfig<GetUsersData>,
 ) => {
   return useQuery(makeGetUsersQueryKey(params), () => getUsers(params), config);
 };
@@ -137,7 +137,7 @@ export const useEditUserMutation = () => {
         (query) =>
           equals(query.queryKey, makeGetCurrentUserQueryKey()) ||
           equals(query.queryKey, makeGetUsersQueryKey({ id: userId })) ||
-          equals(query.queryKey, makeGetListsQueryKey({ ownerId: userId }))
+          equals(query.queryKey, makeGetListsQueryKey({ ownerId: userId })),
       );
     }
   };

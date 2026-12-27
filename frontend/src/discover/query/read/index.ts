@@ -16,7 +16,7 @@ type MovieCertificationResponse = {
 export const getMovieCertifications = async (config?: AxiosRequestConfig) => {
   const { data } = await BackendAPI.get<MovieCertificationResponse>(
     "/api/tmdb/certification/movie/list",
-    config
+    config,
   );
   return data;
 };
@@ -33,7 +33,7 @@ export const getDiscoverMovie = async (params: DiscoverMovieQueryParams) => {
     "/api/tmdb/discover/movie",
     {
       params,
-    }
+    },
   );
   return data;
 };
@@ -58,7 +58,7 @@ const emptyResponse = {
 
 export const getSearchPerson = async (
   params: SearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ) => {
   if (params.query.length === 0) {
     return emptyResponse;
@@ -68,7 +68,7 @@ export const getSearchPerson = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return data;
 };
@@ -86,7 +86,7 @@ type CompanyResult = {
 
 export const getSearchKeyword = async (
   params: SearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ) => {
   if (params.query.length === 0) {
     return emptyResponse;
@@ -96,14 +96,14 @@ export const getSearchKeyword = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return data;
 };
 
 export const getSearchCompany = async (
   params: SearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ) => {
   if (params.query.length === 0) {
     return emptyResponse;
@@ -113,7 +113,7 @@ export const getSearchCompany = async (
     {
       ...config,
       params,
-    }
+    },
   );
   return data;
 };

@@ -8,10 +8,10 @@ import Snackbar from "./snackbar/Snackbar";
 const HomePage = React.lazy(() => import("../home/HomePage"));
 const EmptyPage = React.lazy(() => import("../common/page/EmptyPage"));
 const DiscoverMoviePage = React.lazy(
-  () => import("../discover/DiscoverMoviePage")
+  () => import("../discover/DiscoverMoviePage"),
 );
 const AutoListPage = React.lazy(
-  () => import("../list/auto-lists/AutoListPage")
+  () => import("../list/auto-lists/AutoListPage"),
 );
 const ListPage = React.lazy(() => import("../list/lists/ListPage"));
 const MoviePage = React.lazy(() => import("../movie/MoviePage"));

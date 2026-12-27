@@ -39,7 +39,7 @@ export default ({ movie, CardHeaderProps }: Props) => {
     3,
     movie.backdropPath
       ? { backdropPath: movie.backdropPath }
-      : { posterPath: movie.posterPath }
+      : { posterPath: movie.posterPath },
   );
   const handleClick = () => {
     history.push(`/movie/${movie.id}`);

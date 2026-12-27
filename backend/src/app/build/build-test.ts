@@ -42,9 +42,8 @@ export const POSTGRES_TEST_CONFIG = {
 export const buildPersistencePostgres = async () => {
   const database = await createElseGetPostgresDatabase(POSTGRES_TEST_CONFIG);
 
-  const { repositories, initializeAllTables } = await buildRepositoriesPostgres(
-    database
-  );
+  const { repositories, initializeAllTables } =
+    await buildRepositoriesPostgres(database);
 
   await DANGEROUSLY_clearTables(database);
 

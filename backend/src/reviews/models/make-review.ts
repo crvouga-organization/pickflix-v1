@@ -100,7 +100,7 @@ export const updateReview = (
   }: {
     rating?: number;
     content?: string;
-  }
+  },
 ): Review => {
   return {
     ...review,

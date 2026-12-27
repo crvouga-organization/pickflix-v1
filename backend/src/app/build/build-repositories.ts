@@ -81,24 +81,24 @@ export const buildRepositoriesFileSystem = async (pathToFileStore: string) => {
 
   const userRepository = new UserRepositoryFileSystem(path("users"));
   const credentialRepository = new CredentialRepositoryFileSystem(
-    path("credentials")
+    path("credentials"),
   );
   const reviewRepository = new ReviewRepositoryFileSystem(path("reviews"));
   const reviewVoteRepository = new ReviewVoteRepositoryFileSystem(
-    path("reviewVotes")
+    path("reviewVotes"),
   );
   const listRepository = new ListRepositoryFileSystem(path("lists"));
   const listItemRepository = new ListItemRepositoryFileSystem(
-    path("listItems")
+    path("listItems"),
   );
   const autoListRepository = new AutoListRepositoryFileSystem(
-    path("autoLists")
+    path("autoLists"),
   );
   const permissionRepository = new PermissionRepositoryFileSystem(
-    path("permissions")
+    path("permissions"),
   );
   const tmdbDiscoverTagsRepository = new TmdbDiscoverTagsRepositoryFileSystem(
-    path("tmdbDiscoverTags")
+    path("tmdbDiscoverTags"),
   );
 
   const repositories = {
@@ -124,7 +124,7 @@ export const buildRepositoriesFileSystem = async (pathToFileStore: string) => {
 */
 
 export const buildRepositoriesPostgres = async (
-  database: IPostgresDatabase
+  database: IPostgresDatabase,
 ) => {
   const userRepository = new UserRespositoryPostgres(database);
   const credentialRepository = new CredentialRepositoryPostgres(database);
@@ -135,7 +135,7 @@ export const buildRepositoriesPostgres = async (
   const autoListRepository = new AutoListRepositoryPostgres(database);
   const permissionRepository = new PermissionRepositoryPostgres(database);
   const tmdbDiscoverTagsRepository = new TmdbDiscoverTagsRepositoryPostgres(
-    database
+    database,
   );
 
   const repositories = {

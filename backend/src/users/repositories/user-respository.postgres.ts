@@ -43,7 +43,7 @@ const table: IPostgresTable<UserRow> = {
 };
 
 const mapPartialEntityToPartialRow = (
-  user: Partial<User>
+  user: Partial<User>,
 ): Partial<UserRow> => {
   return {
     id: user.id,
@@ -76,7 +76,8 @@ const mapEntityKeyToRowKey = (key: keyof User): keyof UserRow => {
 };
 
 export class UserRespositoryPostgres
-  implements IUserRepository, IPostgresRespository {
+  implements IUserRepository, IPostgresRespository
+{
   respository: GenericRepositoryPostgres<UserId, User, UserRow>;
 
   constructor(database: IPostgresDatabase) {
@@ -92,13 +93,13 @@ export class UserRespositoryPostgres
   async initializeTables() {
     await this.respository.database.createTableIfDoesNotExists(
       tableName,
-      table
+      table,
     );
   }
 
   async find(
     spec: Partial<User>[],
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ) {
     return this.respository.find(spec, options);
   }
@@ -106,7 +107,7 @@ export class UserRespositoryPostgres
   async search(
     query: string,
     keys: ("displayName" | "username")[],
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ) {
     return this.respository.search(query, keys, options);
   }

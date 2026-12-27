@@ -43,11 +43,11 @@ export const DiscoverTagsFormModal = () => {
   };
 
   const currentIndex = discoverPageUi.discoverTagsTabOrder.indexOf(
-    discoverPageUi.discoverTagsTabValue
+    discoverPageUi.discoverTagsTabValue,
   );
 
   const handleChange = (_1: React.ChangeEvent<{}>, newIndex: number) => {
-    const tagValue = discoverPageUi.discoverTagsTabOrder[newIndex]
+    const tagValue = discoverPageUi.discoverTagsTabOrder[newIndex];
 
     if (tagValue) {
       discoverPageUi.setDiscoverTagsTabValue(tagValue);
@@ -87,7 +87,7 @@ export const DiscoverTagsFormModal = () => {
             >
               {renderTabPanel(discoverTagTabValue)}
             </TabPanel>
-          )
+          ),
         )}
       </TabPanelContainer>
     </ResponsiveDialog>

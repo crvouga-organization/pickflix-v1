@@ -23,7 +23,7 @@ export const useListener = <T extends EventMap, K extends EventKey<T>>(
   eventEmitter: Emitter<T>,
   eventName: K,
   eventHandler: EventReceiver<T[K]>,
-  dependencyList?: DependencyList
+  dependencyList?: DependencyList,
 ) => {
   const callback = useCallback(eventHandler, dependencyList || []);
   return useEffect(() => {

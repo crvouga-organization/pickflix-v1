@@ -47,7 +47,7 @@ export default () => {
 
   const toggleSearchFilter = (selected: DiscoverTagsSearchFilter) => {
     setSearchFilter((searchFilter) =>
-      searchFilter === selected ? undefined : selected
+      searchFilter === selected ? undefined : selected,
     );
   };
 

@@ -64,12 +64,8 @@ const useCurrentUserActions = () => {
 export const CurrentUserActionsModal = () => {
   const { isOpen, close } = useModal("CurrentUserActions");
 
-  const {
-    onEditUser,
-    onCreateList,
-    onCreateReview,
-    onSignOut,
-  } = useCurrentUserActions();
+  const { onEditUser, onCreateList, onCreateReview, onSignOut } =
+    useCurrentUserActions();
 
   return (
     <ResponsiveDialogDrawer open={isOpen} onClose={close}>

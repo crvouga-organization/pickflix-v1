@@ -20,7 +20,7 @@ export default ({
   const query = useInfiniteQueryPagination(
     queryKey,
     ({ lastPage }) => queryFn({ page: lastPage }),
-    {}
+    {},
   );
 
   if (query.error) {
@@ -37,7 +37,7 @@ export default ({
 
   const movies = uniqBy(
     query.data.flatMap((_) => _.results),
-    (_) => _.id
+    (_) => _.id,
   );
 
   return (

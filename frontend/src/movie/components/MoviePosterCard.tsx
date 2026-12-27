@@ -105,10 +105,10 @@ export default (props: Props) => {
   const handleClick = onClick
     ? onClick
     : id
-    ? () => {
-        history.push(`/movie/${id}`);
-      }
-    : undefined;
+      ? () => {
+          history.push(`/movie/${id}`);
+        }
+      : undefined;
 
   const imageSrc = makeImageUrl(sizeIndex, { posterPath });
 

@@ -7,8 +7,10 @@ import {
   IGenericRepository,
 } from "./types";
 
-export class GenericRepositoryFileSystem<I, T extends Identifiable<I>>
-  implements IGenericRepository<I, T> {
+export class GenericRepositoryFileSystem<
+  I,
+  T extends Identifiable<I>,
+> implements IGenericRepository<I, T> {
   filePath: string;
   repositoryHashMap: GenericRepositoryHashMap<I, T>;
 
@@ -35,7 +37,7 @@ export class GenericRepositoryFileSystem<I, T extends Identifiable<I>>
 
   async find(
     spec: GenericRepositoryQuerySpec<T>,
-    options?: GenericRepositoryQueryOptions<T>
+    options?: GenericRepositoryQueryOptions<T>,
   ): Promise<T[]> {
     this.read();
     return await this.repositoryHashMap.find(spec, options);
@@ -44,7 +46,7 @@ export class GenericRepositoryFileSystem<I, T extends Identifiable<I>>
   async search(
     query: string,
     keys: (keyof T)[],
-    options?: GenericRepositoryQueryOptions<T>
+    options?: GenericRepositoryQueryOptions<T>,
   ): Promise<T[]> {
     this.read();
     return await this.repositoryHashMap.search(query, keys, options);

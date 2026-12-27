@@ -72,7 +72,7 @@ const TagsCertificationContainer = ({
   onClick?: (tag: IDiscoverTag) => void;
 }) => {
   const query = useQuery(queryKeys.certifications(), () =>
-    getMovieCertifications()
+    getMovieCertifications(),
   );
 
   if (query.error) {
@@ -85,7 +85,7 @@ const TagsCertificationContainer = ({
 
   const certificationsUSTags: IDiscoverTag[] = sortBy(
     query.data.certifications.US,
-    (_) => _.order
+    (_) => _.order,
   ).map((certification) => ({
     type: TagType.certification,
     id: certification.certification,
@@ -102,7 +102,7 @@ const TagsGenreContainer = ({
   onClick?: (tag: IDiscoverTag) => void;
 }) => {
   const query = useQuery(["movie", "genre", "tags"], () =>
-    getMovieGenreTagsById()
+    getMovieGenreTagsById(),
   );
 
   if (query.error) {

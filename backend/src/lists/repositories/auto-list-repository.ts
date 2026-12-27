@@ -36,7 +36,7 @@ export class AutoListRepositoryFileSystem implements IAutoListRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<ListId, AutoList>(
-      filePath
+      filePath,
     );
   }
 

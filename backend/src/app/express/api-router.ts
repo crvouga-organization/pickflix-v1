@@ -5,21 +5,17 @@ import { useReviewsRouter } from "../../reviews/express";
 import { useAuthRouter, useUsersRouter } from "../../users/express";
 import { ExpressAppDependencies } from "./types";
 
-export const useApiRouter = (dependencies: ExpressAppDependencies) =>
-  (
-    app: express.IRouter,
-  ) => {
+export const useApiRouter =
+  (dependencies: ExpressAppDependencies) => (app: express.IRouter) => {
     const router = express.Router();
 
-    for (
-      const buildRouter of [
-        useListsRouter,
-        useMediaRouter,
-        useReviewsRouter,
-        useAuthRouter,
-        useUsersRouter,
-      ]
-    ) {
+    for (const buildRouter of [
+      useListsRouter,
+      useMediaRouter,
+      useReviewsRouter,
+      useAuthRouter,
+      useUsersRouter,
+    ]) {
       buildRouter(dependencies)(router);
     }
 

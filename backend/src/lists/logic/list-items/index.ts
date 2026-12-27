@@ -17,14 +17,14 @@ export async function removeListItems(
         listId: ListId;
         mediaId: MediaId;
       }
-  )[]
+  )[],
 ) {
   await this.listItemRepository.removeWhere(spec);
 }
 
 export async function aggergateListItem(
   this: ListLogic,
-  listItem: ListItem
+  listItem: ListItem,
 ): Promise<ListItemAggergation> {
   const tmdbData = await this.mediaLogic.requestTmdbData({
     mediaId: listItem.mediaId,
@@ -39,18 +39,18 @@ export async function aggergateListItem(
 export async function getListItemAggergations(
   this: ListLogic,
   spec: Partial<ListItem>,
-  paginationOptions?: PaginationOptions
+  paginationOptions?: PaginationOptions,
 ) {
   const listItems = await this.listItemRepository.find(
     [removeNullOrUndefinedEntries(spec)],
     {
       orderBy: [["createdAt", "descend"]],
       pagination: paginationOptions,
-    }
+    },
   );
 
   const aggergatedListItems = await Promise.all(
-    listItems.map((listItem) => this.aggergateListItem(listItem))
+    listItems.map((listItem) => this.aggergateListItem(listItem)),
   );
 
   return aggergatedListItems;
@@ -58,7 +58,7 @@ export async function getListItemAggergations(
 
 export async function addListItems(
   this: ListLogic,
-  listItemInfos: PartialListItem[]
+  listItemInfos: PartialListItem[],
 ): Promise<ListItem[]> {
   const addedListItems = [];
 
@@ -113,7 +113,7 @@ export async function toggleListItem(
     userId: UserId;
     listId: ListId;
     mediaId: MediaId;
-  }
+  },
 ) {
   const [[list], [autoList]] = await Promise.all([
     this.listRepository.find([{ id: listId }]),
@@ -146,7 +146,7 @@ export async function setListItems(
     userId: UserId;
     mediaId: MediaId;
     listIds: ListId[];
-  }
+  },
 ) {
   throw new Error("not implemented");
 }

@@ -19,7 +19,7 @@ import { getPersonPage, queryKeys } from "./query";
 export default () => {
   const { tmdbMediaId } = useParams<{ tmdbMediaId: string }>();
   const query = useQuery(queryKeys.personPage(tmdbMediaId), () =>
-    getPersonPage(tmdbMediaId)
+    getPersonPage(tmdbMediaId),
   );
 
   if (query.error) {

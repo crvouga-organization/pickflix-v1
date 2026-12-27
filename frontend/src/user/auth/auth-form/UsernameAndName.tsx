@@ -22,8 +22,8 @@ export default ({ emailAddress }: { emailAddress: string }) => {
   const handleSubmit = () => {
     history.push(
       `/auth?emailAddress=${emailAddress}&username=${username}&displayName=${encodeURI(
-        displayName
-      )}`
+        displayName,
+      )}`,
     );
   };
 

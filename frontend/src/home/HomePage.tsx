@@ -30,7 +30,7 @@ export default () => {
   };
 
   const handleChange = (_1: React.ChangeEvent<{}>, newIndex: number) => {
-    const tabValue = homePageUi.tabOrder[newIndex]
+    const tabValue = homePageUi.tabOrder[newIndex];
     if (tabValue) {
       homePageUi.setTabValue(tabValue);
     }

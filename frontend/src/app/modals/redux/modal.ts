@@ -14,11 +14,9 @@ const name: "modal" = "modal";
 */
 
 export type IsOpenByName = Partial<{ [name in keyof Modals]: boolean }>;
-export type PropsByName<K extends keyof Modals> = Partial<
-  {
-    [name in K]: Modals[K];
-  }
->;
+export type PropsByName<K extends keyof Modals> = Partial<{
+  [name in K]: Modals[K];
+}>;
 export type ModalState = {
   isOpenByName: IsOpenByName;
   propsByName: PropsByName<keyof Modals>;
@@ -55,7 +53,7 @@ const actions = {
       return {
         payload,
       };
-    }
+    },
   ),
   close: createAction<ClosePayload<keyof Modals>>(name + "/CLOSE"),
 };
@@ -67,7 +65,7 @@ const actions = {
 const reducer = createReducer(initialState, {
   [actions.open.toString()]: (
     state,
-    action: PayloadAction<OpenPayload<keyof Modals>>
+    action: PayloadAction<OpenPayload<keyof Modals>>,
   ) => {
     state.isOpenByName[action.payload.name] = true;
     state.propsByName[action.payload.name] = action.payload.props;

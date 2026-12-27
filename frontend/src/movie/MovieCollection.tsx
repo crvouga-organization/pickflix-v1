@@ -12,14 +12,14 @@ const queryKeys = {
 
 const getCollection = async (collectionId: string) => {
   const { data } = await BackendAPI.get<Collection>(
-    `/api/tmdb/collection/${collectionId}`
+    `/api/tmdb/collection/${collectionId}`,
   );
   return data;
 };
 
 export default ({ collectionId }: { collectionId: string }) => {
   const query = useQuery(queryKeys.collection(collectionId), () =>
-    getCollection(collectionId)
+    getCollection(collectionId),
   );
 
   if (query.error) {

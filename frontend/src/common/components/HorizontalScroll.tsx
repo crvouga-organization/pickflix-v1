@@ -35,5 +35,5 @@ export default React.forwardRef<Element, Props>(
         {...props}
       />
     );
-  }
+  },
 );

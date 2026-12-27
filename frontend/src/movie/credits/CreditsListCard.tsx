@@ -36,8 +36,8 @@ export default ({ credit }: Props) => {
             {"job" in credit && credit.job
               ? credit.job
               : "character" in credit && credit.character
-              ? credit.character
-              : "-"}
+                ? credit.character
+                : "-"}
           </Typography>
         </CardContent>
       </CardActionArea>

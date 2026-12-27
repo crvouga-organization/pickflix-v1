@@ -1,6 +1,9 @@
 import {
-  createTheme, CssBaseline as MuiCssBaseline, responsiveFontSizes, ThemeProvider,
-  withStyles
+  createTheme,
+  CssBaseline as MuiCssBaseline,
+  responsiveFontSizes,
+  ThemeProvider,
+  withStyles,
 } from "@material-ui/core";
 import "fontsource-roboto";
 import React from "react";
@@ -30,20 +33,20 @@ export const theme = responsiveFontSizes(
       MuiTypography: {
         // shouldn't do this but its a hack to fix invalid component nesting errors
         variantMapping: {
-          h1: 'div',
-          h2: 'div',
-          h3: 'div',
-          h4: 'div',
-          h5: 'div',
-          h6: 'div',
-          subtitle1: 'div',
-          subtitle2: 'div',
-          body1: 'div',
-          body2: 'div',
-        }
-      }
-    }
-  })
+          h1: "div",
+          h2: "div",
+          h3: "div",
+          h4: "div",
+          h5: "div",
+          h6: "div",
+          subtitle1: "div",
+          subtitle2: "div",
+          body1: "div",
+          body2: "div",
+        },
+      },
+    },
+  }),
 );
 
 const CssBaseline = withStyles((theme) => ({

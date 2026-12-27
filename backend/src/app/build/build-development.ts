@@ -48,12 +48,12 @@ const POSTGRES_DEVELOPMENT_CONFIG = POSTGRES_PRODUCTION_CONFIG;
 */
 
 const buildPersistence = async (
-  repositoryImplementation: RepositoryImplementation
+  repositoryImplementation: RepositoryImplementation,
 ) => {
   switch (repositoryImplementation) {
     case "postgres": {
       const database = await createElseGetPostgresDatabase(
-        POSTGRES_DEVELOPMENT_CONFIG
+        POSTGRES_DEVELOPMENT_CONFIG,
       );
 
       const { repositories, initializeAllTables } =
@@ -78,7 +78,7 @@ const buildPersistence = async (
         "..",
         "..",
         "..",
-        "file-system-database"
+        "file-system-database",
       );
 
       const { repositories } = await buildRepositoriesFileSystem(filePath);
@@ -105,7 +105,7 @@ export const buildAppDevelopment = async () => {
   const repositoryImplementation = getRepositoryImplementation();
 
   const { repositories, cache, sessionStore } = await buildPersistence(
-    repositoryImplementation
+    repositoryImplementation,
   );
 
   const eventEmitter = createEventEmitter<Events>();

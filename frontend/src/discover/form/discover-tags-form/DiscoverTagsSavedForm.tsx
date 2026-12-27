@@ -40,7 +40,7 @@ const getDiscoverTags = async (params: { page?: number }) => {
     "/api/media/tmdb/discover/tags",
     {
       params,
-    }
+    },
   );
   return data;
 };
@@ -50,7 +50,7 @@ const useQueryDiscoverTags = () => {
   return useInfiniteQueryPagination(
     makeGetDiscoverTagsQueryKey(),
     ({ lastPage }) => getDiscoverTags({ page: lastPage }),
-    {}
+    {},
   );
 };
 
@@ -60,13 +60,13 @@ const deleteTmdbDiscoverTags = async ({
   tmdbDiscoverTagsId: string;
 }) => {
   await BackendAPI.delete(
-    `/api/media/tmdb/discover/tags/${tmdbDiscoverTagsId}`
+    `/api/media/tmdb/discover/tags/${tmdbDiscoverTagsId}`,
   );
 };
 
 const optimisticUpdateRemoveDiscoverTags = (
   data: GetTmdbDiscoverTagsData,
-  id: string
+  id: string,
 ) => {
   return data.map((page) => ({
     ...page,
@@ -83,7 +83,7 @@ const useMutationRemoveDiscoverTags = () => {
       if (data) {
         queryCache.setQueryData(
           queryKey,
-          optimisticUpdateRemoveDiscoverTags(data, tmdbDiscoverTagsId)
+          optimisticUpdateRemoveDiscoverTags(data, tmdbDiscoverTagsId),
         );
       }
       await deleteTmdbDiscoverTags({ tmdbDiscoverTagsId });

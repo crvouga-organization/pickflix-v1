@@ -41,7 +41,7 @@ export default ({
   });
 
   const groupedByDepartment = groupBy(filtered, (credit) =>
-    "job" in credit ? credit.department || "Crew" : "Cast"
+    "job" in credit ? credit.department || "Crew" : "Cast",
   );
 
   return (

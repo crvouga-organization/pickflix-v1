@@ -48,8 +48,10 @@ const optionsToIndexRange = <T>(
   return [];
 };
 
-export class GenericRepositoryHashMap<I, T extends Identifiable<I>>
-  implements IGenericRepository<I, T> {
+export class GenericRepositoryHashMap<
+  I,
+  T extends Identifiable<I>,
+> implements IGenericRepository<I, T> {
   hashMap: {
     [id: string]: T;
   };
@@ -67,7 +69,7 @@ export class GenericRepositoryHashMap<I, T extends Identifiable<I>>
       (hashMap) => Object.values(hashMap),
       (rows) =>
         rows.filter((row) =>
-          spec.some((partialSpec) => whereEq(partialSpec, row))
+          spec.some((partialSpec) => whereEq(partialSpec, row)),
         ),
       (rows) =>
         optionsToCompartors(options).reduce(
@@ -110,7 +112,7 @@ export class GenericRepositoryHashMap<I, T extends Identifiable<I>>
 
   async remove(specs: Partial<T>[]) {
     const omitKeys = Object.keys(this.hashMap).filter((id) =>
-      specs.some((spec) => whereEq(spec, this.hashMap[id]))
+      specs.some((spec) => whereEq(spec, this.hashMap[id])),
     );
 
     this.hashMap = R.omit(this.hashMap, omitKeys);

@@ -21,20 +21,20 @@ export const getReviewStatistics = async ({
       params: {
         ...mediaId,
       },
-    }
+    },
   );
   return data;
 };
 
 export const makeGetReviewStatisticsQueryKey = (
-  params: GetReviewStatisticsParams
+  params: GetReviewStatisticsParams,
 ) => {
   return ["review-statistics", params];
 };
 
 export const useQueryReviewStatistics = (params: GetReviewStatisticsParams) => {
   return useQuery(makeGetReviewStatisticsQueryKey(params), () =>
-    getReviewStatistics(params)
+    getReviewStatistics(params),
   );
 };
 
@@ -66,7 +66,7 @@ export const getReviews = async ({
         ...mediaId,
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -83,6 +83,6 @@ export type GetReviewsQueryData = Paginated<ReviewAggergation>[];
 export const useQueryReviews = (params: GetReviewsParams) => {
   return useInfiniteQueryPagination(
     makeGetReviewsQueryKey(params),
-    ({ lastPage }) => getReviews({ ...params, page: lastPage })
+    ({ lastPage }) => getReviews({ ...params, page: lastPage }),
   );
 };

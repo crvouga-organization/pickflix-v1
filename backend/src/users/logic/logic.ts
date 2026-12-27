@@ -88,18 +88,14 @@ export class UserLogic {
 
   async getUsers(
     spec:
-      | { username: Username }
-      | { id: UserId }
-      | { emailAddress: EmailAddress }
+      { username: Username } | { id: UserId } | { emailAddress: EmailAddress },
   ) {
     return await this.userRepository.find([spec]);
   }
 
   async getUser(
     spec:
-      | { username: Username }
-      | { id: UserId }
-      | { emailAddress: EmailAddress }
+      { username: Username } | { id: UserId } | { emailAddress: EmailAddress },
   ) {
     const [user] = await this.userRepository.find([spec]);
 
@@ -111,20 +107,16 @@ export class UserLogic {
   }
 
   async aggergateUser(user: User): Promise<UserAggergation> {
-    const [
-      reviewCount,
-      editorListCount,
-      ownerListCount,
-      autoListCount,
-    ] = await Promise.all([
-      this.reviewRepository.count({ authorId: user.id }),
-      this.permissionRepository.count({
-        permissionType: PermissionType.Editor,
-        userId: user.id,
-      }),
-      this.listRepository.count({ ownerId: user.id }),
-      this.autoListRepository.count({ ownerId: user.id }),
-    ]);
+    const [reviewCount, editorListCount, ownerListCount, autoListCount] =
+      await Promise.all([
+        this.reviewRepository.count({ authorId: user.id }),
+        this.permissionRepository.count({
+          permissionType: PermissionType.Editor,
+          userId: user.id,
+        }),
+        this.listRepository.count({ ownerId: user.id }),
+        this.autoListRepository.count({ ownerId: user.id }),
+      ]);
 
     return {
       user,
@@ -147,14 +139,14 @@ export class UserLogic {
       | {
           emailAddress: EmailAddress;
         },
-    pagination?: PaginationOptions
+    pagination?: PaginationOptions,
   ) {
     const users = await this.userRepository.find([spec], {
       pagination,
     });
 
     const userAggergations = await Promise.all(
-      users.map((user) => this.aggergateUser(user))
+      users.map((user) => this.aggergateUser(user)),
     );
 
     return userAggergations;
@@ -162,14 +154,14 @@ export class UserLogic {
 
   async searchByUsernameAndDisplayName(
     query: string,
-    pagination?: PaginationOptions
+    pagination?: PaginationOptions,
   ) {
     const results = await this.userRepository.search(
       query,
       ["username", "displayName"],
       {
         pagination,
-      }
+      },
     );
 
     return results;

@@ -171,7 +171,7 @@ export type YoutubeVideo = {
         bitrateBps: number;
         rotation: string;
         vendor: string;
-      }
+      },
     ];
     audioStreams: [
       {
@@ -179,7 +179,7 @@ export type YoutubeVideo = {
         codec: string;
         bitrateBps: number;
         vendor: string;
-      }
+      },
     ];
     durationMs: number;
     bitrateBps: number;
@@ -207,7 +207,7 @@ export type YoutubeVideo = {
       {
         tag: string;
         categoryRestricts: [string];
-      }
+      },
     ];
     editorSuggestions: [string];
   };

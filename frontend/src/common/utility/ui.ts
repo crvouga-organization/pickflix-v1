@@ -12,7 +12,7 @@ const gradientStep = (color: string, steps: number[]) =>
 
 export const makeFadeToBackgroundCss = (
   theme: Theme,
-  steps: number[]
+  steps: number[],
 ) => `linear-gradient(
     ${gradientStep(theme.palette.background.default, steps)}
   )`;

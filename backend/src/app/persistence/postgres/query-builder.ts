@@ -14,7 +14,7 @@ export type IPostgresTable<Row> = {
 
 export const makeCreateTableQuery = <Row>(
   tableName: string,
-  tableSpec: IPostgresTable<Row>
+  tableSpec: IPostgresTable<Row>,
 ): string => {
   return queryBuilder.schema
     .createTable(tableName, (tableBuilder) => {

@@ -20,7 +20,7 @@ const MediaSearch = React.forwardRef(
       onFocus?: () => void;
       onBlur?: () => void;
     },
-    inputRef
+    inputRef,
   ) => {
     const [text, setText] = useState("");
     const [debouncedText] = useDebounce(text, 200);
@@ -72,7 +72,7 @@ const MediaSearch = React.forwardRef(
         onBlur={onBlur}
       />
     );
-  }
+  },
 );
 
 export default () => {

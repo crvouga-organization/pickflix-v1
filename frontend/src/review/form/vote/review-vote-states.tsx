@@ -87,7 +87,7 @@ const actions = {
         review,
         voteValue,
       },
-    })
+    }),
   ),
   setVoteState: createAction(
     name + "/SET_VOTE_STATE",
@@ -96,7 +96,7 @@ const actions = {
         reviewId,
         voteState,
       },
-    })
+    }),
   ),
 };
 
@@ -163,7 +163,7 @@ export const useReviewVoteActionProps = (review: ReviewAggergation) => {
   useEffect(() => {
     reviewVoteStates.actions.setVoteState(
       review.review.id,
-      reviewToVoteState(review)
+      reviewToVoteState(review),
     );
   }, [review.reviewVoteValue]);
 

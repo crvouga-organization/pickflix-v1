@@ -7,7 +7,7 @@ type Data = Paginated<ListItemAggergation>[];
 
 export const optimisticUpdate = (
   data: Data,
-  listItemIds: { [id: string]: string }
+  listItemIds: { [id: string]: string },
 ): Data => {
   return data.map((_) => ({
     ..._,

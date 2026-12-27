@@ -26,7 +26,7 @@ export const getPersonPage = async (tmdbMediaId: string) => {
           "tagged_images",
         ],
       },
-    }
+    },
   );
 
   return data;

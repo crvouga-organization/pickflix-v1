@@ -1,11 +1,4 @@
 {
   "git.ignoreLimitWarning": true,
-  "cSpell.words": [
-    "cloc",
-    "crvouga",
-    "flixs",
-    "Pickflix",
-    "postbuild",
-    "tmdb"
-  ]
+  "cSpell.words": ["cloc", "crvouga", "flixs", "Pickflix", "postbuild", "tmdb"]
 }

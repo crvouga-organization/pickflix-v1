@@ -21,7 +21,7 @@ export enum DiscoverTagsSearchFilter {
 
 export const getSearchDiscoverAll = async (
   params: GetSearchParams,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<Paginated<CompanyResult | KeywordResult | PersonResult>> => {
   if (params.query.length === 0) {
     return makeEmptyPaginatedResponse<
@@ -44,7 +44,7 @@ export const getSearchDiscoverAll = async (
     params.query,
     {
       keys: ["name"],
-    }
+    },
   );
 
   return {
@@ -57,7 +57,7 @@ export const getSearchDiscoverAll = async (
 
 const getSearchDiscover = async (
   params: GetSearchParams,
-  filter?: DiscoverTagsSearchFilter
+  filter?: DiscoverTagsSearchFilter,
 ): Promise<Paginated<CompanyResult | KeywordResult | PersonResult>> => {
   switch (filter) {
     case DiscoverTagsSearchFilter.Company:
@@ -89,8 +89,8 @@ export const useQuerySearchDiscoverTags = ({
           page: lastPage,
           query: searchQuery,
         },
-        filter
+        filter,
       );
-    }
+    },
   );
 };

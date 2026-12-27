@@ -46,7 +46,7 @@ export const sortByKeyToName = (sortByKey: SortByKey): string =>
     "original_title.desc": "Z to A",
     "vote_count.desc": "Most Votes",
     "vote_count.asc": "Least Votes",
-  }[sortByKey]);
+  })[sortByKey];
 
 export enum SortByKeyEnum {
   "popularity.asc" = "Least Popular",
@@ -249,7 +249,7 @@ export type IDiscoverTag =
 
 const tagToParamReducer = (
   params: DiscoverMovieQueryParams,
-  tag: IDiscoverTag
+  tag: IDiscoverTag,
 ): DiscoverMovieQueryParams => {
   switch (tag.type) {
     case TagType.voteCountGte:
@@ -340,7 +340,7 @@ const tagToParamReducer = (
 };
 
 export const tagsToParams = (
-  tags: IDiscoverTag[]
+  tags: IDiscoverTag[],
 ): DiscoverMovieQueryParams => {
   return tags.reduce(tagToParamReducer, {});
 };
@@ -406,7 +406,7 @@ export const VOTE_AVERAGE_GTE_TAGS: IDiscoverTag[] = VOTE_AVERAGES.map(
     id: [TagType.voteAverageGte, voteAverage].toString(),
     type: TagType.voteAverageGte,
     voteAverage,
-  })
+  }),
 );
 
 export const VOTE_AVERAGE_LTE_TAGS: IDiscoverTag[] = VOTE_AVERAGES.map(
@@ -414,7 +414,7 @@ export const VOTE_AVERAGE_LTE_TAGS: IDiscoverTag[] = VOTE_AVERAGES.map(
     id: [TagType.voteAverageLte, voteAverage].toString(),
     type: TagType.voteAverageLte,
     voteAverage,
-  })
+  }),
 );
 
 const VOTE_COUNTS = rangeStep(0, 11000, 1000);
@@ -424,7 +424,7 @@ export const VOTE_COUNT_LTE_TAGS: IDiscoverTag[] = VOTE_COUNTS.map(
     id: [TagType.voteCountLte, voteCount].toString(),
     type: TagType.voteCountLte,
     voteCount,
-  })
+  }),
 );
 
 export const VOTE_COUNT_GTE_TAGS: IDiscoverTag[] = VOTE_COUNTS.map(
@@ -432,5 +432,5 @@ export const VOTE_COUNT_GTE_TAGS: IDiscoverTag[] = VOTE_COUNTS.map(
     id: [TagType.voteCountGte, voteCount].toString(),
     type: TagType.voteCountGte,
     voteCount,
-  })
+  }),
 );

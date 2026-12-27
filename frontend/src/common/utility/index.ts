@@ -11,7 +11,7 @@ export const omitFalsyValues = (object: { [key: string]: any }) => {
   return Object.entries(object).reduce(
     (object, [key, value]) =>
       Boolean(value) ? { ...object, [key]: value } : object,
-    {}
+    {},
   );
 };
 
@@ -45,7 +45,7 @@ export const isEqualKeys = <T, U>(objectA: T, objectB: U) =>
 
 export const mapObject = <T, U>(
   f: (x: T) => U,
-  x: { [index: string]: T }
+  x: { [index: string]: T },
 ): { [index: string]: U } => {
   const y: { [index: string]: U } = {};
   for (const key in x) {

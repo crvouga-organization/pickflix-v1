@@ -79,7 +79,7 @@ const mapEntityKeyToRowKey = (key: keyof Review): keyof ReviewRow => {
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<Review>
+  entity: Partial<Review>,
 ): Partial<ReviewRow> => {
   return {
     id: entity.id,
@@ -105,7 +105,8 @@ const mapRowToEntity = (row: ReviewRow): Review => {
 };
 
 export class ReviewRepositoryPostgres
-  implements IReviewRepository, IPostgresRespository {
+  implements IReviewRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<ReviewId, Review, ReviewRow>;
 
   constructor(database: IPostgresDatabase) {
@@ -128,7 +129,7 @@ export class ReviewRepositoryPostgres
 
   async find(
     spec: Partial<Review>,
-    options?: GenericRepositoryQueryOptions<Review>
+    options?: GenericRepositoryQueryOptions<Review>,
   ) {
     return this.repository.find([spec], options);
   }

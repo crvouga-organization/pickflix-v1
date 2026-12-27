@@ -6,7 +6,7 @@ import { GenericRepositoryFileSystem } from "../../app/persistence/generic-repos
 export interface IReviewRepository {
   find(
     spec: Partial<Review>,
-    options?: GenericRepositoryQueryOptions<Review>
+    options?: GenericRepositoryQueryOptions<Review>,
   ): Promise<Review[]>;
 
   add(review: Review): void;
@@ -27,7 +27,7 @@ export class ReviewRepositoryHashMap implements IReviewRepository {
 
   async find(
     spec: Partial<Review>,
-    options?: GenericRepositoryQueryOptions<Review>
+    options?: GenericRepositoryQueryOptions<Review>,
   ) {
     return this.repository.find([spec], options);
   }
@@ -54,13 +54,13 @@ export class ReviewRepositoryFileSystem implements IReviewRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<ReviewId, Review>(
-      filePath
+      filePath,
     );
   }
 
   async find(
     spec: Partial<Review>,
-    options?: GenericRepositoryQueryOptions<Review>
+    options?: GenericRepositoryQueryOptions<Review>,
   ) {
     return this.repository.find([spec], options);
   }

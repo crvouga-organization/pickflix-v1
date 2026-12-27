@@ -78,7 +78,7 @@ export type AutoListAggergation = {
 
 export const isEditorOrOwner = (
   user: User,
-  list: ListAggergation | AutoListAggergation
+  list: ListAggergation | AutoListAggergation,
 ) => {
   return (
     list.owner.id === user.id ||

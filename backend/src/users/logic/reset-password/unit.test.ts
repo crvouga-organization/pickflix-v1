@@ -74,13 +74,13 @@ describe("resetting password", () => {
     });
 
     expect(await passwordHashCompare(beforePassword, before.passwordHash)).toBe(
-      true
+      true,
     );
     expect(await passwordHashCompare(beforePassword, after.passwordHash)).toBe(
-      false
+      false,
     );
     expect(await passwordHashCompare(afterPassword, after.passwordHash)).toBe(
-      true
+      true,
     );
   });
   it("blockes if reset password token is older than a day", async () => {

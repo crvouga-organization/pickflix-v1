@@ -8,7 +8,7 @@ import { ListLogic } from "../logic";
 export async function getListsFromUserId(
   this: ListLogic,
   { userId }: { userId: UserId },
-  queryOptions?: GenericRepositoryQueryOptions<List>
+  queryOptions?: GenericRepositoryQueryOptions<List>,
 ) {
   const permissions = await this.permissionRepository.find({ userId });
 
@@ -27,7 +27,7 @@ export async function getListsFromUserId(
 export async function getListsFromMediaIdAndUserId(
   this: ListLogic,
   { userId, mediaId }: { userId: UserId; mediaId: MediaId },
-  queryOptions?: GenericRepositoryQueryOptions<List>
+  queryOptions?: GenericRepositoryQueryOptions<List>,
 ) {
   const [autoListsFromUserId, listsFromUserId] = await Promise.all([
     this.autoListRepository.find({
@@ -43,14 +43,13 @@ export async function getListsFromMediaIdAndUserId(
     mediaId: mediaId,
   }));
 
-  const listItemsFromListIdsAndMediaId = await this.listItemRepository.find(
-    listItemSpec
-  );
+  const listItemsFromListIdsAndMediaId =
+    await this.listItemRepository.find(listItemSpec);
 
   const listsFromMediaIdAndUserId = allListsFromUserId.filter((list) =>
     listItemsFromListIdsAndMediaId.some(
-      (listItem) => list.id === listItem.listId
-    )
+      (listItem) => list.id === listItem.listId,
+    ),
   );
 
   return listsFromMediaIdAndUserId;
@@ -59,7 +58,7 @@ export async function getListsFromMediaIdAndUserId(
 export async function getListsFromEditorId(
   this: ListLogic,
   { editorId }: { editorId: UserId },
-  queryOptions?: GenericRepositoryQueryOptions<List>
+  queryOptions?: GenericRepositoryQueryOptions<List>,
 ) {
   const permissions = await this.permissionRepository.find({
     permissionType: PermissionType.Editor,
@@ -76,7 +75,7 @@ export async function getListsFromEditorId(
 export async function getListsFromOwnerId(
   this: ListLogic,
   { ownerId }: { ownerId: UserId },
-  queryOptions?: GenericRepositoryQueryOptions<List>
+  queryOptions?: GenericRepositoryQueryOptions<List>,
 ) {
   const lists = await this.listRepository.find([{ ownerId }], queryOptions);
 
@@ -93,7 +92,7 @@ type ListSpec = {
 export async function getListsFromSpec(
   this: ListLogic,
   spec: Partial<ListSpec>,
-  queryOptions?: GenericRepositoryQueryOptions<List>
+  queryOptions?: GenericRepositoryQueryOptions<List>,
 ) {
   const { listId, ownerId, editorId, userId } = spec;
 
@@ -118,7 +117,7 @@ export async function getListsFromSpec(
 
 export async function aggergateList(
   this: ListLogic,
-  list: List
+  list: List,
 ): Promise<ListAggergation> {
   const [listItemCount, listItems, [owner], editorPermissions] =
     await Promise.all([
@@ -134,7 +133,7 @@ export async function aggergateList(
         {
           page: 1,
           pageSize: 4,
-        }
+        },
       ),
       this.userRepository.find([
         {

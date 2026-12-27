@@ -8,13 +8,13 @@ type UserSpec = Partial<User>[];
 export interface IUserRepository {
   find(
     spec: UserSpec,
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ): Promise<User[]>;
 
   search(
     query: string,
     keys: ("username" | "displayName")[],
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ): Promise<User[]>;
 
   add(user: User): void;
@@ -38,12 +38,12 @@ export class UserRepositoryHashMap implements IUserRepository {
   async search(
     query: string,
     keys: ("username" | "displayName")[],
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ) {
     return this.repository.search<"username" | "displayName">(
       query,
       keys,
-      options
+      options,
     );
   }
 
@@ -74,7 +74,7 @@ export class UserRepositoryFileSystem implements IUserRepository {
   async search(
     query: string,
     keys: (keyof User)[],
-    options?: GenericRepositoryQueryOptions<User>
+    options?: GenericRepositoryQueryOptions<User>,
   ) {
     return this.repository.search(query, keys, options);
   }

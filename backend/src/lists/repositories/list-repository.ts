@@ -6,7 +6,7 @@ import { List, ListId } from "../models/make-list";
 export interface IListRepository {
   find(
     spec: Partial<List>[],
-    options?: GenericRepositoryQueryOptions<List>
+    options?: GenericRepositoryQueryOptions<List>,
   ): Promise<List[]>;
 
   add(list: List): void;
@@ -26,7 +26,7 @@ export class ListRepositoryHashMap implements IListRepository {
   }
   async find(
     spec: Partial<List>[],
-    options: GenericRepositoryQueryOptions<List>
+    options: GenericRepositoryQueryOptions<List>,
   ) {
     return await this.repository.find(spec, options);
   }
@@ -57,7 +57,7 @@ export class ListRepositoryFileSystem implements IListRepository {
 
   async find(
     spec: Partial<List>[],
-    options: GenericRepositoryQueryOptions<List>
+    options: GenericRepositoryQueryOptions<List>,
   ) {
     return await this.repository.find(spec, options);
   }

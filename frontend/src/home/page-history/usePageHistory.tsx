@@ -18,7 +18,7 @@ export type Entity = {
 export default () => {
   const [entitiesJSON, setEntitiesJSON] = useLocalStorage(
     "page-history",
-    JSON.stringify([])
+    JSON.stringify([]),
   );
   const entities = JSON.parse(entitiesJSON) as Entity[];
   const setEntities = (entities: Entity[]) => {

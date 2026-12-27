@@ -54,12 +54,8 @@ const useStyles = makeStyles((theme) => ({
 export default () => {
   const classes = useStyles();
 
-  const {
-    activeTags,
-    nonActiveTags,
-    deactivateTag,
-    activateTag,
-  } = useDiscoverState();
+  const { activeTags, nonActiveTags, deactivateTag, activateTag } =
+    useDiscoverState();
 
   const controller = useHorizontalSnapScrollController();
 

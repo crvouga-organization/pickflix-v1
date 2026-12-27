@@ -54,7 +54,7 @@ const mapRowToEntity = (row: CredentialRow): Credential => {
 };
 
 const mapPartialEntityToPartialRow = (
-  partial: Partial<Credential>
+  partial: Partial<Credential>,
 ): Partial<CredentialRow> => {
   return {
     id: partial.id,
@@ -81,7 +81,8 @@ const mapEntityKeyToRowKey = (key: keyof Credential): keyof CredentialRow => {
 };
 
 export class CredentialRepositoryPostgres
-  implements ICredentialRepository, IPostgresRespository {
+  implements ICredentialRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<
     CredentialId,
     Credential,

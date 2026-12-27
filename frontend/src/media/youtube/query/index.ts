@@ -87,7 +87,7 @@ export const getYoutubeVideoDetails = async ({
         id: videoId,
         part: "snippet,statistics",
       },
-    }
+    },
   );
   return data;
 };
@@ -98,7 +98,7 @@ export const useQueryYoutubeVideoDetails = ({
   videoId?: string;
 }) => {
   return useQuery(queryKeys.youtubeVideoDetails({ videoId }), () =>
-    videoId ? getYoutubeVideoDetails({ videoId }) : Promise.reject()
+    videoId ? getYoutubeVideoDetails({ videoId }) : Promise.reject(),
   );
 };
 
@@ -121,7 +121,7 @@ export const getYoutubeVideoCommentThreadList = async ({
         maxResults: 50,
         pageToken: nextPageToken,
       },
-    }
+    },
   );
   return data;
 };
@@ -152,7 +152,7 @@ export const useQueryYoutubeVideoCommentThreadList = ({
           return lastPage.nextPageToken;
         }
       },
-    }
+    },
   );
 
   const [fetchMoreRef, inView] = useInView();

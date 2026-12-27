@@ -55,7 +55,7 @@ const mapEntityKeyToRowKey = (key: keyof ReviewVote): keyof ReviewVoteRow => {
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<ReviewVote>
+  entity: Partial<ReviewVote>,
 ): Partial<ReviewVoteRow> => {
   return {
     id: entity.id,
@@ -75,7 +75,8 @@ const mapRowToEntity = (row: ReviewVoteRow): ReviewVote => {
 };
 
 export class ReviewVoteRepositoryPostgres
-  implements IReviewVoteRepository, IPostgresRespository {
+  implements IReviewVoteRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<
     ReviewVoteId,
     ReviewVote,

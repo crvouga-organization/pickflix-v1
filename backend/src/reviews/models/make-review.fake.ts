@@ -4,7 +4,7 @@ import { UserId, castUserId } from "../../users/models/make-user";
 import { makeReview, Review } from "./make-review";
 
 export const makeReviewFake = (
-  overrides?: { content?: string } | Partial<Review>
+  overrides?: { content?: string } | Partial<Review>,
 ) => {
   return makeReview({
     rating: 4,

@@ -12,7 +12,7 @@ export default () => {
   };
 
   const reviewCommentsTabIndex = reviewCommentsTabOrder.indexOf(
-    slice.reviewCommentsTabValue
+    slice.reviewCommentsTabValue,
   );
 
   return {

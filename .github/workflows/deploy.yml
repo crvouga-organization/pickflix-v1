@@ -41,6 +41,7 @@ jobs:
           tofu -chdir=infra test
           tofu -chdir=infra/modules/railway-service test
           tofu -chdir=infra/modules/railway-internal-service test
+          tofu -chdir=infra/release test
           tofu -chdir=infra/release/rollout test
       - name: Test DNS ownership and release checks
         run: bash infra/routing/test.sh

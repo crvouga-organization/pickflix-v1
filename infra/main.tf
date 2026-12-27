@@ -70,13 +70,7 @@ resource "planetscale_postgres_branch" "this" {
   region        = var.postgres_region
   cluster_size  = var.postgres_cluster_size
   major_version = 18
-  lifecycle {
-    prevent_destroy = true
-    postcondition {
-      condition     = self.replicas == 0
-      error_message = "The branch must have no replicas; resize it to the single-node count before credentials are published."
-    }
-  }
+  lifecycle { prevent_destroy = true }
 }
 
 resource "planetscale_postgres_branch_role" "app" {

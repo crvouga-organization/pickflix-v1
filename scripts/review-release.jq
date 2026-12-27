@@ -23,8 +23,6 @@ all(.checks[]?; .status == "pass" or .status == "unknown") and
   "module.service[\"pickflix\"].railway_custom_domain.this",
   "module.service[\"pickflix\"].railway_service.this",
   "module.service[\"pickflix\"].railway_variable_collection.this",
-  "planetscale_postgres_branch.this[0]",
-  "planetscale_postgres_branch_role.app[0]",
   "railway_project.this"
 ] | sort) and
 all(.resource_changes[] | select(.mode == "managed");

@@ -65,7 +65,7 @@ type PasswordRepeatTextFieldState = {
 };
 
 export const usePasswordRepeatTextFieldState = (
-  passwordTextFieldState: PasswordTextFieldState
+  passwordTextFieldState: PasswordTextFieldState,
 ): PasswordRepeatTextFieldState => {
   const [passwordRepeat, setPasswordRepeat] = useState("");
 

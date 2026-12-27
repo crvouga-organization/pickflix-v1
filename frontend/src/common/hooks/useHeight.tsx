@@ -2,7 +2,7 @@ import React, { useState, useLayoutEffect } from "react";
 
 export default <T extends { clientHeight: number }>(
   ref: React.MutableRefObject<T>,
-  defaultHeight: number = 0
+  defaultHeight: number = 0,
 ) => {
   const [height, setHeight] = useState(defaultHeight);
 

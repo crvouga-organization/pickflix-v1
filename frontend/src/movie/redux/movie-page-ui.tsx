@@ -39,10 +39,10 @@ const selectors = {
 
 const actions = {
   setReviewCommentsTabValue: createAction<ReviewCommentsTabValue>(
-    name + "/SET_REVIEW_COMMENTS_TAB_VALUE"
+    name + "/SET_REVIEW_COMMENTS_TAB_VALUE",
   ),
   setIsVideoPlayerSticky: createAction<boolean>(
-    name + "/SET_IS_VIDEO_PLAYER_STICKY"
+    name + "/SET_IS_VIDEO_PLAYER_STICKY",
   ),
 };
 

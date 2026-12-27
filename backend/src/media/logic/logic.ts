@@ -82,7 +82,7 @@ export class MediaLogic {
     }: {
       userId: UserId;
     },
-    pagination: PaginationOptions
+    pagination: PaginationOptions,
   ) {
     const found = await this.tmdbDiscoverTagsRepository.find(
       {
@@ -91,7 +91,7 @@ export class MediaLogic {
       {
         orderBy: [["createdAt", "descend"]],
         pagination,
-      }
+      },
     );
 
     return found;

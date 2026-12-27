@@ -3,14 +3,12 @@ import { IModal, Modals } from "./types";
 
 export default <K extends keyof Modals>(modalName: K): IModal<K> => {
   const history = useHistory();
-  const location = useLocation<
-    {
-      [key in keyof Modals]?: {
-        isOpen: boolean;
-        props: Modals[K];
-      };
-    }
-  >();
+  const location = useLocation<{
+    [key in keyof Modals]?: {
+      isOpen: boolean;
+      props: Modals[K];
+    };
+  }>();
 
   const isOpen = location?.state?.[modalName]?.isOpen || false;
   const props = location?.state?.[modalName]?.props as Modals[K];

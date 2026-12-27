@@ -65,7 +65,7 @@ const SEPERATOR = " ";
 export type SerializedMediaId = string & { _: "SerializedMediaId" };
 
 export const deserializeMediaId = (
-  serializedMediaId: SerializedMediaId
+  serializedMediaId: SerializedMediaId,
 ): MediaId => {
   const [tmdbMediaType, tmdbMediaId] = serializedMediaId.split(SEPERATOR);
   return castMediaId({
@@ -85,6 +85,6 @@ const castSerializedMediaId = (serializedMediaId: any) => {
 
 export const serializeMediaId = (mediaId: MediaId): SerializedMediaId => {
   return castSerializedMediaId(
-    [mediaId.tmdbMediaType, mediaId.tmdbMediaId].join(SEPERATOR)
+    [mediaId.tmdbMediaType, mediaId.tmdbMediaId].join(SEPERATOR),
   );
 };

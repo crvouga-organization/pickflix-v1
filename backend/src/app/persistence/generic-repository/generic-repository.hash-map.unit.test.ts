@@ -133,7 +133,7 @@ describe("generic hashmap repository", () => {
       makeFooArbitrary({
         id: String(index),
         name: name,
-      })
+      }),
     );
 
     await repository.add(foos);

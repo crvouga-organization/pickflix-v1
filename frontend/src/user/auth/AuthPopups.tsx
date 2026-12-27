@@ -28,7 +28,7 @@ const SigningIn = () => {
   useListener(authEventEmitter, "signInSettled", () => {
     isLoading.setFalse();
     queryCache.invalidateQueries((query) =>
-      query.queryKey.includes("current-user")
+      query.queryKey.includes("current-user"),
     );
   });
 
@@ -62,7 +62,7 @@ const SigningOut = () => {
     queryCache.invalidateQueries(
       (query) =>
         query.queryKey.includes("current-user") ||
-        query.queryKey.includes("lists")
+        query.queryKey.includes("lists"),
     );
   });
 
@@ -94,7 +94,7 @@ const SigningUp = () => {
     history.push(makeCurrentUserPageRoute());
     isLoading.setFalse();
     queryCache.invalidateQueries((query) =>
-      query.queryKey.includes("current-user")
+      query.queryKey.includes("current-user"),
     );
   });
 

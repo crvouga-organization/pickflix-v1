@@ -23,7 +23,7 @@ export default ({
 
   const passwordTextFieldState = usePasswordTextFieldState();
   const passwordRepeatTextFieldState = usePasswordRepeatTextFieldState(
-    passwordTextFieldState
+    passwordTextFieldState,
   );
 
   const disabled = !(

@@ -18,7 +18,13 @@ export const emailLogicStub: IEmailLogic = {
 export class EmailLogic implements IEmailLogic {
   emailService: MailService;
 
-  constructor({ emailService, apiKey }: { emailService: MailService; apiKey: string }) {
+  constructor({
+    emailService,
+    apiKey,
+  }: {
+    emailService: MailService;
+    apiKey: string;
+  }) {
     this.emailService = emailService;
     this.emailService.setApiKey(apiKey);
   }

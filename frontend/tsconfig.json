@@ -33,6 +33,6 @@
     "noUnusedParameters": true,
     "noUncheckedIndexedAccess": true,
     "noEmitHelpers": true,
-    "noStrictGenericChecks": true,
+    "noStrictGenericChecks": true
   }
 }

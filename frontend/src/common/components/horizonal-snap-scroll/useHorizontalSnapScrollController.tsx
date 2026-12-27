@@ -22,7 +22,7 @@ export const useHorizontalSnapScrollController = (): IController => {
       setLeftDisabled(nextLeft === 0);
 
       setRightDisabled(
-        ref.current.scrollWidth <= ref.current.getBoundingClientRect().width
+        ref.current.scrollWidth <= ref.current.getBoundingClientRect().width,
       );
     }
   };
@@ -32,7 +32,7 @@ export const useHorizontalSnapScrollController = (): IController => {
       const left = Math.max(
         0,
         ref.current.scrollLeft -
-          (ref.current.getBoundingClientRect().width + theme.spacing(2))
+          (ref.current.getBoundingClientRect().width + theme.spacing(2)),
       );
 
       ref.current.scroll({

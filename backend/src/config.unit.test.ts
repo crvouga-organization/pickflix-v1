@@ -15,7 +15,9 @@ describe("production email configuration", () => {
     };
     delete process.env.SEND_GRID_API_KEY;
   });
-  afterEach(() => { process.env = original; });
+  afterEach(() => {
+    process.env = original;
+  });
 
   it("starts with Resend credentials and no legacy SendGrid key", () => {
     const { secrets } = require("./config");

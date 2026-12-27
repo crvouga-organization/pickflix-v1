@@ -33,7 +33,7 @@ export async function getResetPasswordEmail(
   }: {
     emailAddress: EmailAddress;
     redirectUrl: Link;
-  }
+  },
 ) {
   const user = await this.getUser({ emailAddress });
 
@@ -68,7 +68,7 @@ export async function sendResetPasswordEmail(
   }: {
     emailAddress: EmailAddress;
     redirectUrl: Link;
-  }
+  },
 ) {
   const email = await this.getResetPasswordEmail({
     emailAddress,
@@ -88,7 +88,7 @@ export async function resetPassword(
   }: {
     resetPasswordToken: string;
     newPassword: Password;
-  }
+  },
 ) {
   const tokenData = decodeToken(resetPasswordToken);
 
@@ -122,6 +122,6 @@ export async function resetPassword(
 
   await this.credentialRepository.update(
     updatedPasswordCredential.id,
-    updatedPasswordCredential
+    updatedPasswordCredential,
   );
 }

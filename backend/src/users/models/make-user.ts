@@ -110,7 +110,7 @@ export const updateUser = (
     displayName,
     emailAddress,
     username,
-  }: { displayName?: string; emailAddress?: string; username?: string }
+  }: { displayName?: string; emailAddress?: string; username?: string },
 ) => {
   return castUser({
     ...castUser(user),

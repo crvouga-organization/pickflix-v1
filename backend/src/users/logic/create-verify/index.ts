@@ -19,7 +19,7 @@ export async function verifyEmailAddressAndPassword(
   }: {
     emailAddress: EmailAddress;
     password: Password;
-  }
+  },
 ) {
   const user = await this.getUser({ emailAddress });
 
@@ -54,7 +54,7 @@ export async function createUserWithPassword(
     displayName?: DisplayName;
     emailAddress: EmailAddress;
     password: Password;
-  }
+  },
 ) {
   const [foundUsernames, foundEmailAddresses] = await Promise.all([
     this.userRepository.find([

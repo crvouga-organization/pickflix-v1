@@ -19,7 +19,7 @@ export class ReviewVoteRepositoryHashMap implements IReviewVoteRepository {
 
   constructor(hashMap: { [id: string]: ReviewVote }) {
     this.repository = new GenericRepositoryHashMap<ReviewVoteId, ReviewVote>(
-      hashMap
+      hashMap,
     );
   }
 
@@ -49,7 +49,7 @@ export class ReviewVoteRepositoryFileSystem implements IReviewVoteRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<ReviewVoteId, ReviewVote>(
-      filePath
+      filePath,
     );
   }
 

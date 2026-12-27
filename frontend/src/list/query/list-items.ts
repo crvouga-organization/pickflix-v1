@@ -27,7 +27,7 @@ export const getListItems = async (params: GetListItemsParams) => {
         pageSize: params.pageSize,
         ...(params.mediaId ? params.mediaId : {}),
       },
-    }
+    },
   );
   return data;
 };
@@ -86,7 +86,7 @@ export type ToggleListItemParams = {
 export const toggleListItem = async (params: ToggleListItemParams) => {
   const { data } = await BackendAPI.post<boolean>(
     `/api/list-items/toggle`,
-    params
+    params,
   );
   return data;
 };

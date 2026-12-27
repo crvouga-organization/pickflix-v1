@@ -81,7 +81,7 @@ export default ({ user }: { user: UserAggergation }) => {
                 selected={filter === selectedFilter}
                 onClick={() => {
                   setSelectedFilter((selectedFilter) =>
-                    selectedFilter === filter ? null : filter
+                    selectedFilter === filter ? null : filter,
                   );
                   handleClose();
                 }}
@@ -96,15 +96,15 @@ export default ({ user }: { user: UserAggergation }) => {
             selectedFilter === Filter.Editor
               ? { editorId: user.user.id }
               : selectedFilter === Filter.Owner
-              ? { ownerId: user.user.id }
-              : { userId: user.user.id }
+                ? { ownerId: user.user.id }
+                : { userId: user.user.id }
           }
           count={
             selectedFilter === Filter.Editor
               ? user.editorListCount
               : selectedFilter === Filter.Owner
-              ? user.ownerListCount
-              : user.listCount
+                ? user.ownerListCount
+                : user.listCount
           }
         />
       </Box>

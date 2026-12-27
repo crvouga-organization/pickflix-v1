@@ -70,7 +70,7 @@ const mapEntityKeyToRowKey = (key: keyof List): keyof ListRow => {
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<List>
+  entity: Partial<List>,
 ): Partial<ListRow> => {
   return {
     id: entity.id,
@@ -94,7 +94,8 @@ const mapRowToEntity = (row: ListRow): List => {
 };
 
 export class ListRepositoryPostgres
-  implements IListRepository, IPostgresRespository {
+  implements IListRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<ListId, List, ListRow>;
 
   constructor(database: IPostgresDatabase) {
@@ -113,7 +114,7 @@ export class ListRepositoryPostgres
 
   async find(
     spec: Partial<List>[],
-    options: GenericRepositoryQueryOptions<List>
+    options: GenericRepositoryQueryOptions<List>,
   ) {
     return await this.repository.find(spec, options);
   }

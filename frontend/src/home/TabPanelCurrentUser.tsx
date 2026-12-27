@@ -136,7 +136,7 @@ const CurrentUserFeed = ({ currentUser }: { currentUser: UserAggergation }) => {
 
   const uniqueListItems = uniqBy(
     listItems,
-    (listItem) => listItem.listItem.mediaId.tmdbMediaId
+    (listItem) => listItem.listItem.mediaId.tmdbMediaId,
   );
 
   const visibleUniqueListItems = uniqueListItems.slice(0, PAGE_SIZE * page);

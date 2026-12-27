@@ -19,7 +19,7 @@ describe("getting list items", () => {
         mediaId: makeMediaIdFake({
           tmdbMediaId: castTmdbMediaId(n),
         }),
-      }))
+      })),
     );
 
     const listItemAggergates = await listLogic.getListItemAggergations({
@@ -113,13 +113,13 @@ describe("getting list items", () => {
       await listLogic.getListItemAggergations({
         listId: list.id,
         mediaId: mediaId1,
-      })
+      }),
     ).toHaveLength(0);
     expect(
       await listLogic.getListItemAggergations({
         listId: list.id,
         mediaId: mediaId2,
-      })
+      }),
     ).toHaveLength(1);
   });
 });

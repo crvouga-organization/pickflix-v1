@@ -35,7 +35,7 @@ const initialPresentState: PresentState = {
 
 const actions = {
   setActiveTagsById: createAction<{ [id: string]: IDiscoverTag }>(
-    name + "/SET_ACTIVE_TAGS_BY_ID"
+    name + "/SET_ACTIVE_TAGS_BY_ID",
   ),
   //
   undo: createAction(name + "/UNDO"),
@@ -79,7 +79,7 @@ const undoableOptions: UndoableOptions<PresentState> = {
     const isWhitelisted = includeAction(whitelist)(
       action,
       currentState,
-      previousHistory
+      previousHistory,
     );
     return isWhitelisted && !equals(currentState, previousHistory.present);
   },

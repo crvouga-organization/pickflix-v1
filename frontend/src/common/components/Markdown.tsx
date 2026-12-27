@@ -1,7 +1,6 @@
 import { makeStyles } from "@material-ui/core";
 import React from "react";
 
-
 const useStyles = makeStyles((theme) => ({
   markdown: {
     "&:first-child": {
@@ -33,7 +32,7 @@ export default ({ source, children }: MarkdownProps) => {
       // extremely nested <blockquote>...</blockquote> was rendering in youtube comments making it too wide
       // disallowedTypes={["blockquote"]}
       className={classes.markdown}
-    // source={source}
+      // source={source}
     >
       {source}
       {children}

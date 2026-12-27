@@ -40,7 +40,7 @@ const makeGetListsFromMediaIdQueryKey = (params: GetListsFromMediaIdParams) => [
 
 export const useQueryListsFromMediaId = (params: GetListsFromMediaIdParams) => {
   return useQuery(makeGetListsFromMediaIdQueryKey(params), () =>
-    getListsFromMediaId(params)
+    getListsFromMediaId(params),
   );
 };
 
@@ -73,7 +73,7 @@ export const makeGetListsQueryKey = (params: GetListsParams) => [
 export const useQueryLists = (params: GetListsParams) => {
   return useInfiniteQueryPagination(
     makeGetListsQueryKey(params),
-    ({ lastPage }) => getLists({ ...params, page: lastPage })
+    ({ lastPage }) => getLists({ ...params, page: lastPage }),
   );
 };
 
@@ -86,12 +86,12 @@ const makeGetListItemsQueryKey = (params: GetListItemsParams) => [
 
 export const useQueryListItems = (
   params: GetListItemsParams,
-  config?: InfiniteQueryConfig<Paginated<ListItemAggergation>>
+  config?: InfiniteQueryConfig<Paginated<ListItemAggergation>>,
 ) => {
   return useInfiniteQueryPagination(
     makeGetListItemsQueryKey(params),
     ({ lastPage }) => getListItems({ ...params, page: lastPage }),
-    config
+    config,
   );
 };
 
@@ -102,7 +102,7 @@ export const useQueryListItems = (
 
 const optimisticUpdateDeleteListItems = (
   data: GetListItemsData,
-  params: DeleteListItemParams
+  params: DeleteListItemParams,
 ) => {
   return data.map((page) => ({
     ...page,
@@ -111,8 +111,8 @@ const optimisticUpdateDeleteListItems = (
         !params.some((param) =>
           "id" in param
             ? equals(result.listItem.id, param.id)
-            : equals(result.listItem.mediaId, param.mediaId)
-        )
+            : equals(result.listItem.mediaId, param.mediaId),
+        ),
     ),
   }));
 };
@@ -130,7 +130,7 @@ export const useDeleteListItemsMutation = () => {
     if (previous) {
       queryCache.setQueryData(
         queryKey,
-        optimisticUpdateDeleteListItems(previous, params)
+        optimisticUpdateDeleteListItems(previous, params),
       );
     }
 
@@ -145,7 +145,7 @@ export const useDeleteListItemsMutation = () => {
       }
       queryCache.invalidateQueries(makeGetListItemsQueryKey({ listId }));
       queryCache.invalidateQueries((query) =>
-        isGetAutoListsQueryKey(query.queryKey)
+        isGetAutoListsQueryKey(query.queryKey),
       );
     }
   };
@@ -174,8 +174,8 @@ export const useAddListItemMutation = () => {
       queryCache.invalidateQueries((query) =>
         query.queryKey.some(
           (item) =>
-            equals(item, listItem.mediaId) || equals(item, listItem.listId)
-        )
+            equals(item, listItem.mediaId) || equals(item, listItem.listId),
+        ),
       );
     } catch (error) {
       throw error;
@@ -184,7 +184,7 @@ export const useAddListItemMutation = () => {
       queryCache.invalidateQueries(queryKey2);
       queryCache.invalidateQueries(queryKey3);
       queryCache.invalidateQueries((query) =>
-        isGetAutoListsQueryKey(query.queryKey)
+        isGetAutoListsQueryKey(query.queryKey),
       );
     }
   };
@@ -202,7 +202,7 @@ export const useCreateListMutation = () => {
       const list = await postList(params);
 
       queryCache.invalidateQueries((query) =>
-        isGetListsQueryKey(query.queryKey)
+        isGetListsQueryKey(query.queryKey),
       );
       return list;
     } catch (error) {
@@ -218,7 +218,7 @@ export const useCreateListMutation = () => {
 
 const optimisticUpdateDeleteList = (
   data: GetListsData,
-  params: DeleteListParams
+  params: DeleteListParams,
 ) => {
   return data.map((page) => ({
     ...page,
@@ -237,7 +237,7 @@ export const useDeleteListMutation = () => {
     if (previous) {
       queryCache.setQueryData(
         queryKey,
-        optimisticUpdateDeleteList(previous, params)
+        optimisticUpdateDeleteList(previous, params),
       );
     }
     try {
@@ -258,7 +258,7 @@ export const useDeleteListMutation = () => {
 
 const optimisticUpdateEditList = (
   previous: GetListsData,
-  { listId, title, description }: PatchListParams
+  { listId, title, description }: PatchListParams,
 ) => {
   return previous.map((page) => ({
     ...page,
@@ -287,7 +287,7 @@ export const useEditListMutation = () => {
     if (previous) {
       queryCache.setQueryData(
         queryKey,
-        optimisticUpdateEditList(previous, params)
+        optimisticUpdateEditList(previous, params),
       );
     }
     try {
@@ -297,7 +297,7 @@ export const useEditListMutation = () => {
       throw error;
     } finally {
       queryCache.invalidateQueries((query) =>
-        query.queryKey.includes(params.listId)
+        query.queryKey.includes(params.listId),
       );
     }
   };
@@ -316,7 +316,7 @@ export const useAddEditorsMutation = () => {
       throw error;
     } finally {
       queryCache.invalidateQueries((query) =>
-        isGetListsQueryKey(query.queryKey)
+        isGetListsQueryKey(query.queryKey),
       );
     }
   };
@@ -328,14 +328,14 @@ export const useAddEditorsMutation = () => {
 
 const optimisticUpdateDeleteEditors = (
   previous: GetListsData,
-  { editorIds }: DeleteListEditorsParams
+  { editorIds }: DeleteListEditorsParams,
 ) => {
   return previous.map((page) => ({
     ...page,
     results: page.results.map((list) => ({
       ...list,
       editors: list.editors.filter((editor) =>
-        editorIds.every((editorId) => editorId !== editor.id)
+        editorIds.every((editorId) => editorId !== editor.id),
       ),
     })),
   }));
@@ -352,7 +352,7 @@ export const useDeleteEditorsMutation = () => {
     if (previous1) {
       queryCache.setQueryData(
         queryKey1,
-        optimisticUpdateDeleteEditors(previous1, params)
+        optimisticUpdateDeleteEditors(previous1, params),
       );
     }
 
@@ -364,7 +364,7 @@ export const useDeleteEditorsMutation = () => {
       throw error;
     } finally {
       queryCache.invalidateQueries((query) =>
-        isGetListsQueryKey(query.queryKey)
+        isGetListsQueryKey(query.queryKey),
       );
     }
   };
@@ -383,7 +383,7 @@ export const useTransferOwnershipMutation = () => {
       throw error;
     } finally {
       queryCache.invalidateQueries((query) =>
-        isGetListsQueryKey(query.queryKey)
+        isGetListsQueryKey(query.queryKey),
       );
     }
   };

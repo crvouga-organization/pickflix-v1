@@ -7,7 +7,7 @@ export function* reviewVoteStatesSaga() {
     const { review, voteValue } = action.payload;
 
     const previousVoteState: VoteState = yield select(
-      reviewVoteStates.selectors.voteState(review)
+      reviewVoteStates.selectors.voteState(review),
     );
 
     const nextVoteState = voteReducer(previousVoteState, voteValue);
@@ -23,7 +23,7 @@ export function* reviewVoteStatesSaga() {
       });
     } catch (error) {
       yield put(
-        reviewVoteStates.actions.setVoteState(reviewId, previousVoteState)
+        reviewVoteStates.actions.setVoteState(reviewId, previousVoteState),
       );
     }
   });

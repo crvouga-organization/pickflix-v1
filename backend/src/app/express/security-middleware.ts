@@ -29,7 +29,10 @@ const ensureHttps: Handler = (req, res, next) => {
     return next();
   }
   // Allow HTTP for localhost/127.0.0.1 in preview/development environments
-  const isLocalhost = req.hostname === 'localhost' || req.hostname === '127.0.0.1' || req.hostname === '0.0.0.0';
+  const isLocalhost =
+    req.hostname === "localhost" ||
+    req.hostname === "127.0.0.1" ||
+    req.hostname === "0.0.0.0";
   if (isLocalhost) {
     return next();
   }
@@ -46,14 +49,14 @@ export const useSecurityMiddleware =
         origin(requestOrigin, callback) {
           return callback(null, requestOrigin);
         },
-      })
+      }),
     );
 
     if (getNodeEnv() === "production") {
       app.use(
         csrf({
           cookie: getCSRFCookieConfig(),
-        })
+        }),
       );
 
       app.use((req, res, next) => {

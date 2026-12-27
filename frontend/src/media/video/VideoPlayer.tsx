@@ -34,7 +34,7 @@ export default ({
   }, [initialVideo]);
 
   const url = videoKeyToEmbedURL(
-    videoState.currentVideo?.key ?? initialVideo?.key
+    videoState.currentVideo?.key ?? initialVideo?.key,
   );
 
   return (

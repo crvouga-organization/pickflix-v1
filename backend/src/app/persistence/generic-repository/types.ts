@@ -16,7 +16,7 @@ export type GenericRepositoryQuerySpec<T> = Partial<T>[];
 export interface IGenericRepository<I, T extends Identifiable<I>> {
   find: (
     spec: GenericRepositoryQuerySpec<T>,
-    options?: GenericRepositoryQueryOptions<T>
+    options?: GenericRepositoryQueryOptions<T>,
   ) => Promise<T[]>;
 
   count: (spec: GenericRepositoryQuerySpec<T>) => Promise<number>;
@@ -24,7 +24,7 @@ export interface IGenericRepository<I, T extends Identifiable<I>> {
   search: (
     query: string,
     keys: (keyof T)[],
-    options?: GenericRepositoryQueryOptions<T>
+    options?: GenericRepositoryQueryOptions<T>,
   ) => Promise<T[]>;
 
   add: (entities: T[]) => void;

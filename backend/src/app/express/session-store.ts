@@ -13,14 +13,15 @@ const TABLE_NAME = "session";
 const SESSION_TABLE_PATH = "node_modules/connect-pg-simple/table.sql";
 
 export const buildSessionStorePostgres = async (
-  postgresDatabase: IPostgresDatabase
+  postgresDatabase: IPostgresDatabase,
 ) => {
-  const doesSessionTableExists = await postgresDatabase.doesTableExists(
-    TABLE_NAME
-  );
+  const doesSessionTableExists =
+    await postgresDatabase.doesTableExists(TABLE_NAME);
 
   if (!doesSessionTableExists && getNodeEnv() === "production") {
-    throw new Error("Run Pickflix database migrations before building the session store");
+    throw new Error(
+      "Run Pickflix database migrations before building the session store",
+    );
   }
 
   if (!doesSessionTableExists) {

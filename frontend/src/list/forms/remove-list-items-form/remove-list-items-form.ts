@@ -49,7 +49,7 @@ const selectors = {
 const actions = {
   setListId: createAction<string | undefined>(name + "/SET_LIST_ID"),
   setListItemIds: createAction<{ [id: string]: string }>(
-    name + "/SET_LIST_ITEM_IDS"
+    name + "/SET_LIST_ITEM_IDS",
   ),
   setIsSelecting: createAction<IsSelecting>(name + "/SET_IS_SELECTING"),
 };

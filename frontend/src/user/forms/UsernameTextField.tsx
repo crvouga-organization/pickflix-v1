@@ -24,7 +24,7 @@ const useIsUsernameTaken = (username: string) => {
     },
     {
       retry: 0,
-    }
+    },
   );
   const user = query.data?.results?.[0]?.user || undefined;
   const isTaken = Boolean(user);

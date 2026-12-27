@@ -23,7 +23,7 @@ export async function requestTmdbData(this: MediaLogic, params: Params) {
     decamelize(
       "mediaId" in params
         ? `/${params.mediaId.tmdbMediaType}/${params.mediaId.tmdbMediaId}`
-        : params.path
+        : params.path,
     ),
     "?",
     qs.stringify(
@@ -33,7 +33,7 @@ export async function requestTmdbData(this: MediaLogic, params: Params) {
       {
         arrayFormat: "comma",
         encode: false,
-      }
+      },
     ),
   ].join("");
 

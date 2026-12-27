@@ -27,12 +27,12 @@ const Creating = () => {
   useListener(
     eventEmitterCreateListWithListItemsForm,
     "submit",
-    isLoading.setTrue
+    isLoading.setTrue,
   );
   useListener(
     eventEmitterCreateListWithListItemsForm,
     "submitSettled",
-    isLoading.setFalse
+    isLoading.setFalse,
   );
   return (
     <LoadingDialog
@@ -70,7 +70,7 @@ export default () => {
         action: <LinkButton path={`/list/${list.id}`} />,
       });
       handleClose();
-    }
+    },
   );
 
   return (

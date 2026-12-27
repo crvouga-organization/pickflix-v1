@@ -40,7 +40,7 @@ const sortBySortKey = {
       .slice()
       .sort(
         (a, b) =>
-          new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
+          new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime(),
       ),
 
   [SortKey.DateAddedOldest]: (credits: PersonMovieCredit[]) =>
@@ -48,7 +48,7 @@ const sortBySortKey = {
       .slice()
       .sort(
         (a, b) =>
-          new Date(a.releaseDate).getTime() - new Date(b.releaseDate).getTime()
+          new Date(a.releaseDate).getTime() - new Date(b.releaseDate).getTime(),
       ),
 };
 
@@ -64,7 +64,7 @@ export default ({ details, credits }: Props) => {
     cast.length > 0;
 
   const [index, setIndex] = useState(
-    knownForCast ? CAST_TAB_INDEX : CREW_TAB_INDEX
+    knownForCast ? CAST_TAB_INDEX : CREW_TAB_INDEX,
   );
 
   const handleChangeIndex = (_1: ChangeEvent<{}>, newIndex: number) => {
@@ -84,7 +84,7 @@ export default ({ details, credits }: Props) => {
   };
 
   const [departmentKey, setDepartmentKey] = useState<string | undefined>(
-    details.knownForDepartment || undefined
+    details.knownForDepartment || undefined,
   );
   const departments = R.uniq(crew.map((credit) => credit.department));
 
@@ -96,10 +96,10 @@ export default ({ details, credits }: Props) => {
             (credit) =>
               !Boolean(departmentKey) ||
               departmentKey === "Acting" ||
-              departmentKey === credit.department
-          )
+              departmentKey === credit.department,
+          ),
     ),
-    (_) => _.id
+    (_) => _.id,
   );
 
   return (
@@ -167,7 +167,7 @@ export default ({ details, credits }: Props) => {
                   }
                   onClick={() => {
                     setDepartmentKey((departmentKey) =>
-                      departmentKey === department ? undefined : department
+                      departmentKey === department ? undefined : department,
                     );
                   }}
                 />

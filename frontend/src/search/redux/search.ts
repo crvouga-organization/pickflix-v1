@@ -88,8 +88,8 @@ export const useSearchState = () => {
     setHistory(
       uniqBy(
         history.filter((result) => result.id !== id),
-        (result) => result.id
-      )
+        (result) => result.id,
+      ),
     );
   };
 

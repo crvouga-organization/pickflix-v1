@@ -94,17 +94,17 @@ export const makeCredential = ({
 
 export const updateCredential = (
   credential: Credential,
-  edits: { verifiedAt?: number; passwordHash?: string }
+  edits: { verifiedAt?: number; passwordHash?: string },
 ): Credential => {
   return {
     id: castCredentialId(credential.id),
     credentialType: castCredentialType(credential.credentialType),
     userId: castUserId(credential.userId),
     passwordHash: castPasswordHash(
-      "passwordHash" in edits ? edits.passwordHash : credential.passwordHash
+      "passwordHash" in edits ? edits.passwordHash : credential.passwordHash,
     ),
     verifiedAt: castTimestamp(
-      "verifiedAt" in edits ? edits.verifiedAt : credential.verifiedAt
+      "verifiedAt" in edits ? edits.verifiedAt : credential.verifiedAt,
     ),
   };
 };

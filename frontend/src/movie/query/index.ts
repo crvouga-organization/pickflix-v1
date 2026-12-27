@@ -37,7 +37,7 @@ export const getMoviePage = async (tmdbMediaId: number) => {
           "release_dates",
         ],
       },
-    }
+    },
   );
 
   return data;
@@ -59,7 +59,7 @@ export const queryKeys = {
 
 export const useQueryMoviePage = ({ mediaId }: { mediaId: MediaId }) => {
   return useQuery(["movie", mediaId.tmdbMediaId], () =>
-    getMoviePage(mediaId.tmdbMediaId)
+    getMoviePage(mediaId.tmdbMediaId),
   );
 };
 
@@ -76,7 +76,7 @@ export const getMovieSimilar = async ({
       params: {
         page,
       },
-    }
+    },
   );
 
   return data;
@@ -95,7 +95,7 @@ export const getMovieRecommendations = async ({
       params: {
         page,
       },
-    }
+    },
   );
 
   return data;

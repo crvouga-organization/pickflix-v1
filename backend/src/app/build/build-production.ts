@@ -37,9 +37,7 @@ export const POSTGRES_PRODUCTION_CONFIG = {
 */
 
 const buildPersistence = async (database: PostgresDatabase) => {
-  const { repositories } = await buildRepositoriesPostgres(
-    database
-  );
+  const { repositories } = await buildRepositoriesPostgres(database);
 
   const sessionStore = await buildSessionStorePostgres(database);
 
@@ -55,12 +53,21 @@ export const buildAppProduction = async () => {
 
   await migrateDatabase(database.pool);
 
-  const { repositories, sessionStore } =
-    await buildPersistence(database);
+  const { repositories, sessionStore } = await buildPersistence(database);
 
   // Verify the repository-owned migrations before accepting traffic.
-  for (const table of ["users", "credentials", "reviews", "review_votes", "lists",
-    "list_items", "auto_lists", "permissions", "tmdb_discover_tags", "session"]) {
+  for (const table of [
+    "users",
+    "credentials",
+    "reviews",
+    "review_votes",
+    "lists",
+    "list_items",
+    "auto_lists",
+    "permissions",
+    "tmdb_discover_tags",
+    "session",
+  ]) {
     await database.query(`SELECT 1 FROM pickflix.${table} LIMIT 0`);
   }
 

@@ -104,7 +104,7 @@ export const updateList = (
     ownerId?: UserId;
     title?: string;
     description?: string;
-  }
+  },
 ): List => {
   return castList({
     ...list,

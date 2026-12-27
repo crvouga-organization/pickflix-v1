@@ -29,8 +29,8 @@ export default ({ credit }: Props) => {
           "job" in credit
             ? credit.job
             : "character" in credit
-            ? credit.character
-            : "-"
+              ? credit.character
+              : "-"
         }
       />
     </ListItem>

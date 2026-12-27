@@ -129,7 +129,7 @@ const ToggleListItemForm = (props: ToggleListItemFormProps) => {
 
       {AUTO_LIST_KEY_ORDER.map((autoListKey) => {
         const autoList = autoLists.find(
-          (autoList) => autoList.autoList.key === autoListKey
+          (autoList) => autoList.autoList.key === autoListKey,
         );
 
         if (!autoList) {

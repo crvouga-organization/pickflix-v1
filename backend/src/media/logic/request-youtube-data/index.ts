@@ -19,7 +19,7 @@ export async function requestYoutubeData(
   }: {
     path: string;
     query?: { [key: string]: string };
-  }
+  },
 ) {
   const params = {
     ...query,

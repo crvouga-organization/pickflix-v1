@@ -17,7 +17,7 @@ export class CredentialRepositoryHashMap implements ICredentialRepository {
 
   constructor() {
     this.repository = new GenericRepositoryHashMap<CredentialId, Credential>(
-      {}
+      {},
     );
   }
 
@@ -43,7 +43,7 @@ export class CredentialRepositoryFileSystem implements ICredentialRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<CredentialId, Credential>(
-      filePath
+      filePath,
     );
   }
 

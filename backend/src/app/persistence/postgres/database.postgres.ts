@@ -12,12 +12,12 @@ export interface IPostgresDatabase {
 
   createTable<Row>(
     tableName: string,
-    table: IPostgresTable<Row>
+    table: IPostgresTable<Row>,
   ): Promise<void>;
 
   createTableIfDoesNotExists<Row>(
     tableName: string,
-    table: IPostgresTable<Row>
+    table: IPostgresTable<Row>,
   ): Promise<void>;
 }
 
@@ -52,7 +52,7 @@ export class PostgresDatabase implements IPostgresDatabase {
 
   async doesTableExists(tableName: string) {
     const rows = await this.query<{ to_regclass: null | unknown }>(
-      `SELECT to_regclass('${tableName}')`
+      `SELECT to_regclass('${tableName}')`,
     );
     const doesExists = Boolean(rows[0].to_regclass);
 
@@ -61,7 +61,7 @@ export class PostgresDatabase implements IPostgresDatabase {
 
   async createTableIfDoesNotExists<Row>(
     tableName: string,
-    table: IPostgresTable<Row>
+    table: IPostgresTable<Row>,
   ) {
     const doesExists = await this.doesTableExists(tableName);
     if (!doesExists) {

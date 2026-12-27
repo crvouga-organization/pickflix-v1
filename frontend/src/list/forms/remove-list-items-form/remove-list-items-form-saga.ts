@@ -6,7 +6,7 @@ export function* removeListItemsFormSaga() {
   while (true) {
     yield take(historyEventChannel);
     const isSelecting: IsSelecting = yield select(
-      removeListItemsForm.selectors.isSelecting
+      removeListItemsForm.selectors.isSelecting,
     );
     if (isSelecting) {
       yield put(removeListItemsForm.actions.setIsSelecting(false));

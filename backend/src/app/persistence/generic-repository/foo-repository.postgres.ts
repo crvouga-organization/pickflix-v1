@@ -65,7 +65,8 @@ const mapEntityKeyToRowKey = (key: keyof Foo): keyof FooRow => {
 
 export class FooRepositoryPostgres
   extends GenericRepositoryPostgres<Id, Foo, FooRow>
-  implements IPostgresRespository {
+  implements IPostgresRespository
+{
   constructor(database: IPostgresDatabase) {
     super({
       database,

@@ -92,7 +92,7 @@ export const useUsersRouter =
 
         const results = await userLogic.searchByUsernameAndDisplayName(
           query,
-          paginationOptions
+          paginationOptions,
         );
 
         res
@@ -101,7 +101,7 @@ export const useUsersRouter =
             makePaginationResponse({
               ...paginationOptions,
               results,
-            })
+            }),
           )
           .end();
       } catch (error) {
@@ -131,10 +131,10 @@ export const useUsersRouter =
         const spec = id
           ? { id }
           : username
-          ? { username }
-          : emailAddress
-          ? { emailAddress }
-          : undefined;
+            ? { username }
+            : emailAddress
+              ? { emailAddress }
+              : undefined;
 
         if (!spec) {
           throw new Error("invalid query");
@@ -142,7 +142,7 @@ export const useUsersRouter =
 
         const userAggergations = await userLogic.getUserAggergations(
           spec,
-          paginationOptions
+          paginationOptions,
         );
 
         res
@@ -151,7 +151,7 @@ export const useUsersRouter =
             makePaginationResponse({
               ...paginationOptions,
               results: userAggergations,
-            })
+            }),
           )
           .end();
       } catch (error) {

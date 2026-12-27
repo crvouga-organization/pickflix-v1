@@ -13,9 +13,8 @@ import useDiscoverMovieQuery from "./useDiscoverQuery";
 export default () => {
   const { activeTags } = useDiscoverState();
   const [discoverQueryParams] = useDebounce(tagsToParams(activeTags), 100);
-  const { fetchMoreRef, data, error, canFetchMore } = useDiscoverMovieQuery(
-    discoverQueryParams
-  );
+  const { fetchMoreRef, data, error, canFetchMore } =
+    useDiscoverMovieQuery(discoverQueryParams);
 
   if (error) {
     return <ErrorBox />;

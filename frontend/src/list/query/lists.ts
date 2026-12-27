@@ -19,7 +19,7 @@ export const postListEditors = async ({
 }: PostListEditorsParams) => {
   const { data } = await BackendAPI.post<undefined>(
     `/api/lists/${listId}/editors`,
-    editorIds
+    editorIds,
   );
   return data;
 };
@@ -42,7 +42,7 @@ export const deleteListEditors = async ({
     `/api/lists/${listId}/editors`,
     {
       data: editorIds,
-    }
+    },
   );
   return data;
 };
@@ -65,7 +65,7 @@ export const postTransferOwnership = async ({
     `/api/lists/${listId}/transfer`,
     {
       editorId,
-    }
+    },
   );
   return data;
 };
@@ -88,7 +88,7 @@ export const getListsFromMediaId = async ({
       params: {
         ...mediaId,
       },
-    }
+    },
   );
   return data;
 };
@@ -111,7 +111,7 @@ export const getAutoLists = async ({ id, ownerId }: GetAutoListParams) => {
         id,
         ownerId,
       },
-    }
+    },
   );
   return data;
 };

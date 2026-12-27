@@ -42,7 +42,7 @@ export const initialState: VideoState = {
 
 const actions = {
   setCurrentVideo: createAction<MovieVideo | undefined>(
-    name + "/SET_CURRENT_VIDEO"
+    name + "/SET_CURRENT_VIDEO",
   ),
   setPlaylist: createAction<MovieVideo[]>(name + "/SET_PLAYLIST"),
   setIsPlaying: createAction<boolean>(name + "/SET_IS_PLAYING"),

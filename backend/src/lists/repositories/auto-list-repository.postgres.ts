@@ -42,7 +42,7 @@ const mapEntityKeyToRowKey = (key: keyof AutoList): keyof AutoListRow => {
 };
 
 const mapPartialEntityToPartialRow = (
-  entity: Partial<AutoList>
+  entity: Partial<AutoList>,
 ): Partial<AutoListRow> => {
   return {
     id: entity.id,
@@ -60,7 +60,8 @@ const mapRowToEntity = (row: AutoListRow): AutoList => {
 };
 
 export class AutoListRepositoryPostgres
-  implements IAutoListRepository, IPostgresRespository {
+  implements IAutoListRepository, IPostgresRespository
+{
   repository: GenericRepositoryPostgres<ListId, AutoList, AutoListRow>;
 
   constructor(database: IPostgresDatabase) {

@@ -34,13 +34,13 @@ export const DiscoverTagsHistoryForm = () => {
   const isClearHistoryDialogOpen = useBoolean(false);
 
   const futureStates = activeTagState.future.filter(
-    (state) => Object.keys(state.activeTagsById).length > 0
+    (state) => Object.keys(state.activeTagsById).length > 0,
   );
 
   const presentState = activeTagState.present;
 
   const pastStates = activeTagState.past.filter(
-    (state) => Object.keys(state.activeTagsById).length > 0
+    (state) => Object.keys(state.activeTagsById).length > 0,
   );
 
   const disabled = futureStates.length === 0 && pastStates.length === 0;

@@ -30,7 +30,7 @@ const useStyles = makeStyles((theme) => ({
       `linear-gradient(${stringToHslColor(
         user.username,
         55,
-        55
+        55,
       )}, ${stringToHslColor(user.username, 45, 45)})`,
   },
 }));

@@ -19,7 +19,7 @@ export function* toggleFormSaga() {
   yield takeEvery(toggleForm.actions.toggle, function* (action) {
     const { mediaId, listId } = action.payload;
     const previous: { [listId: string]: string } = yield select(
-      toggleForm.selectors.markedListIds
+      toggleForm.selectors.markedListIds,
     );
     const next = toggleKey(listId, previous);
     yield put(toggleForm.actions.setMarkedListIds(next));

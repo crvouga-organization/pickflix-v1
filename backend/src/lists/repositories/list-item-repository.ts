@@ -7,7 +7,7 @@ import { ListItem } from "../models/make-list-item";
 export interface IListItemRepository {
   find(
     spec: Partial<ListItem>[],
-    options?: GenericRepositoryQueryOptions<ListItem>
+    options?: GenericRepositoryQueryOptions<ListItem>,
   ): Promise<ListItem[]>;
 
   count(spec: Partial<ListItem>[]): Promise<number>;
@@ -28,7 +28,7 @@ export class ListItemRepositoryHashMap implements IListItemRepository {
 
   async find(
     spec: Partial<ListItem>[],
-    options: GenericRepositoryQueryOptions<ListItem>
+    options: GenericRepositoryQueryOptions<ListItem>,
   ) {
     return await this.repository.find(spec, options);
   }
@@ -55,13 +55,13 @@ export class ListItemRepositoryFileSystem implements IListItemRepository {
 
   constructor(filePath: string) {
     this.repository = new GenericRepositoryFileSystem<ListItemId, ListItem>(
-      filePath
+      filePath,
     );
   }
 
   async find(
     spec: Partial<ListItem>[],
-    options: GenericRepositoryQueryOptions<ListItem>
+    options: GenericRepositoryQueryOptions<ListItem>,
   ) {
     return await this.repository.find(spec, options);
   }

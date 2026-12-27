@@ -1,6 +1,6 @@
 import { Box, BoxProps, makeStyles } from "@material-ui/core";
 import React from "react";
-import logo from "../logo.png"
+import logo from "../logo.png";
 
 type StyleProps = {
   scale: number;
@@ -29,10 +29,7 @@ export default ({ scale = 1, ...props }: Props) => {
 
   return (
     <Box className={classes.root} {...props}>
-      <img
-        className={classes.logo}
-        src={logo}
-      />
+      <img className={classes.logo} src={logo} />
     </Box>
   );
 };

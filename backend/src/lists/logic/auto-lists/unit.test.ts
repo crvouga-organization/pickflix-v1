@@ -13,7 +13,7 @@ describe("auto list logic", () => {
     expect(got).toHaveLength(INITIAL_AUTO_LIST_INFOS.length);
     for (const { key } of INITIAL_AUTO_LIST_INFOS) {
       expect(got.map((aggergation) => aggergation.autoList)).toContainEqual(
-        expect.objectContaining({ key })
+        expect.objectContaining({ key }),
       );
     }
   });

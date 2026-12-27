@@ -63,7 +63,7 @@ export const MoviePosterScrollInfinite = ({
   const query = useInfiniteQueryPagination(
     queryKey,
     ({ lastPage }) => queryFn({ page: lastPage }),
-    {}
+    {},
   );
 
   if (query.error) {
@@ -80,7 +80,7 @@ export const MoviePosterScrollInfinite = ({
 
   const movies = R.uniqBy(
     query.data.map(mapPage).flatMap((page) => page.results),
-    (_) => _.id
+    (_) => _.id,
   );
 
   const ratio = MOVIE_POSTER_ASPECT_RATIO[0] / MOVIE_POSTER_ASPECT_RATIO[1];

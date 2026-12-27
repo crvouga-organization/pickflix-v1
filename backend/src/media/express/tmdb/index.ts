@@ -12,97 +12,97 @@ import {
   makePaginationResponse,
 } from "../../../common/pagination";
 
-export const tmdb = ({ middlewares, mediaLogic }: Dependencies) => (
-  router: IRouter
-) => {
-  router.use(
-    "/tmdb",
-    express
-      .Router()
+export const tmdb =
+  ({ middlewares, mediaLogic }: Dependencies) =>
+  (router: IRouter) => {
+    router.use(
+      "/tmdb",
+      express
+        .Router()
 
-      .all("*", async (req, res, next) => {
+        .all("*", async (req, res, next) => {
+          try {
+            const path = req.path as string;
+            const query = req.query as { [key: string]: string };
+            const data = await mediaLogic.requestTmdbData({ path, query });
+            res.json(data);
+          } catch (error) {
+            next(error);
+          }
+        }),
+    );
+
+    router.get(
+      "/media/tmdb/discover/tags",
+      middlewares.isAuthenticated,
+      async (req, res) => {
         try {
-          const path = req.path as string;
-          const query = req.query as { [key: string]: string };
-          const data = await mediaLogic.requestTmdbData({ path, query });
-          res.json(data);
+          const userId = castUserId(req.user?.id);
+
+          const paginationOptions = makePaginationOptions({
+            page: req.query.page,
+          });
+
+          const tmdbDiscoverTags = await mediaLogic.getTmdbDiscoverTags(
+            {
+              userId,
+            },
+            paginationOptions,
+          );
+
+          const response = makePaginationResponse({
+            results: tmdbDiscoverTags,
+            ...paginationOptions,
+          });
+
+          res.status(200).json(response).end();
         } catch (error) {
-          next(error);
+          res.status(400).json({ error: error.toString() });
         }
-      })
-  );
+      },
+    );
 
-  router.get(
-    "/media/tmdb/discover/tags",
-    middlewares.isAuthenticated,
-    async (req, res) => {
-      try {
-        const userId = castUserId(req.user?.id);
+    router.post(
+      "/media/tmdb/discover/tags",
+      middlewares.isAuthenticated,
+      async (req, res) => {
+        try {
+          const userId = castUserId(req.user?.id);
 
-        const paginationOptions = makePaginationOptions({
-          page: req.query.page,
-        });
+          const key = castNonEmptyString(req.body.key);
 
-        const tmdbDiscoverTags = await mediaLogic.getTmdbDiscoverTags(
-          {
+          const tagsById = castJson(JSON.stringify(req.body.tagsById));
+
+          await mediaLogic.addTmdbDiscoverTags({
             userId,
-          },
-          paginationOptions
-        );
+            key,
+            tagsById,
+          });
 
-        const response = makePaginationResponse({
-          results: tmdbDiscoverTags,
-          ...paginationOptions,
-        });
+          res.status(201).end();
+        } catch (error) {
+          res.status(400).json({ error: error.toString() });
+        }
+      },
+    );
 
-        res.status(200).json(response).end();
-      } catch (error) {
-        res.status(400).json({ error: error.toString() });
-      }
-    }
-  );
+    router.delete(
+      "/media/tmdb/discover/tags/:id",
+      middlewares.isAuthenticated,
+      async (req, res) => {
+        try {
+          const userId = castUserId(req.user?.id);
+          const id = castTmdbDiscoverTagsId(req.params.id);
 
-  router.post(
-    "/media/tmdb/discover/tags",
-    middlewares.isAuthenticated,
-    async (req, res) => {
-      try {
-        const userId = castUserId(req.user?.id);
+          await mediaLogic.removeTmdbDiscoverTags({
+            id,
+            userId,
+          });
 
-        const key = castNonEmptyString(req.body.key);
-
-        const tagsById = castJson(JSON.stringify(req.body.tagsById));
-
-        await mediaLogic.addTmdbDiscoverTags({
-          userId,
-          key,
-          tagsById,
-        });
-
-        res.status(201).end();
-      } catch (error) {
-        res.status(400).json({ error: error.toString() });
-      }
-    }
-  );
-
-  router.delete(
-    "/media/tmdb/discover/tags/:id",
-    middlewares.isAuthenticated,
-    async (req, res) => {
-      try {
-        const userId = castUserId(req.user?.id);
-        const id = castTmdbDiscoverTagsId(req.params.id);
-
-        await mediaLogic.removeTmdbDiscoverTags({
-          id,
-          userId,
-        });
-
-        res.status(204).end();
-      } catch (error) {
-        res.status(400).json({ error: error.toString() });
-      }
-    }
-  );
-};
+          res.status(204).end();
+        } catch (error) {
+          res.status(400).json({ error: error.toString() });
+        }
+      },
+    );
+  };

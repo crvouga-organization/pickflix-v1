@@ -38,7 +38,7 @@ const selectors = {
 
 const actions = {
   setDiscoverTagsTabValue: createAction<DiscoverTagsTabValue>(
-    name + "/SET_DISCOVER_TAGS_TAB_VALUE"
+    name + "/SET_DISCOVER_TAGS_TAB_VALUE",
   ),
 };
 

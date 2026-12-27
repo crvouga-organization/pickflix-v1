@@ -22,7 +22,7 @@ export const putPasswordReset = async (params: {
 }) => {
   const { data } = await BackendAPI.put<undefined>(
     "/api/password/reset",
-    params
+    params,
   );
   return data;
 };

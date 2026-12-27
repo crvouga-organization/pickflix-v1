@@ -93,7 +93,7 @@ export const CardHeaderMedia = ({
       classes={classesCardHeader}
       onClick={() => {
         history.push(
-          `/${review.review.mediaId.tmdbMediaType}/${review.review.mediaId.tmdbMediaId}`
+          `/${review.review.mediaId.tmdbMediaType}/${review.review.mediaId.tmdbMediaId}`,
         );
       }}
       titleTypographyProps={{ noWrap }}
@@ -140,12 +140,8 @@ const ReviewCardContent = ({ noWrap, review }: ReviewCardProps) => {
 };
 
 export default (props: ReviewCardProps) => {
-  const {
-    showMedia,
-    showAuthor,
-    ReviewActionsProps,
-    ReviewVoteActionProps,
-  } = props;
+  const { showMedia, showAuthor, ReviewActionsProps, ReviewVoteActionProps } =
+    props;
 
   const isReviewOptionsOpen = useBoolean(false);
 

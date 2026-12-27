@@ -16,14 +16,14 @@ const clampIndexGet = <T>(array: Array<T>, index: number): T | undefined =>
 const makeImageUrl = (
   tmdbConfiguration: TmdbConfiguration | undefined,
   sizeIndex: number,
-  hasPathKey: ImagePaths
+  hasPathKey: ImagePaths,
 ): string => {
   if (!tmdbConfiguration || !hasPathKey) {
     return "";
   }
 
   const found = Object.entries(pathKeyToSizesKey).find(
-    ([pathKey]) => pathKey in hasPathKey
+    ([pathKey]) => pathKey in hasPathKey,
   );
 
   if (!found) {
@@ -51,7 +51,7 @@ const makeImageUrl = (
 
 export default (sizeIndex: number, hasPathKey: ImagePaths) => {
   const tmdbConfiguration = JSON.parse(
-    localStorage.getItem(TMDB_CONFIGURATION_KEY) || "{}"
+    localStorage.getItem(TMDB_CONFIGURATION_KEY) || "{}",
   );
   return makeImageUrl(tmdbConfiguration, sizeIndex, hasPathKey);
 };

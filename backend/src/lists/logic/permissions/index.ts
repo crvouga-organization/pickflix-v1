@@ -15,7 +15,7 @@ export async function isOwner(
   }: {
     userId: UserId;
     listId: ListId;
-  }
+  },
 ) {
   const foundLists = await this.listRepository.find([
     {
@@ -35,7 +35,7 @@ export async function isEditor(
   }: {
     userId: UserId;
     listId: ListId;
-  }
+  },
 ) {
   const foundPermissions = await this.permissionRepository.find({
     permissionType: PermissionType.Editor,
@@ -54,7 +54,7 @@ export async function isEditorOrOwner(
   }: {
     userId: UserId;
     listId: ListId;
-  }
+  },
 ) {
   return (
     (await this.isEditor({ userId, listId })) ||
@@ -72,7 +72,7 @@ export async function addEditors(
     listId: ListId;
     userId: UserId;
     editorIds: UserId[];
-  }
+  },
 ) {
   if (!(await this.isEditorOrOwner({ userId, listId }))) {
     throw new Error("A user without any permission can not add permissions");
@@ -103,11 +103,11 @@ export async function removeEditors(
     listId: ListId;
     userId: UserId;
     editorIds: UserId[];
-  }
+  },
 ) {
   if (!(await this.isEditorOrOwner({ userId, listId }))) {
     throw new Error(
-      "A user without any permission can not removed permissions"
+      "A user without any permission can not removed permissions",
     );
   }
 
@@ -133,7 +133,7 @@ export async function transferOwnership(
     ownerId: UserId;
     listId: ListId;
     editorId: UserId;
-  }
+  },
 ) {
   const [list] = await this.listRepository.find([
     {
@@ -143,13 +143,13 @@ export async function transferOwnership(
 
   if (!list) {
     throw new Error(
-      "tried to transfer ownership of a list that does not exists"
+      "tried to transfer ownership of a list that does not exists",
     );
   }
 
   if (list.ownerId !== ownerId) {
     throw new Error(
-      "only current owner of list can transfer ownership of list"
+      "only current owner of list can transfer ownership of list",
     );
   }
 
@@ -161,7 +161,7 @@ export async function transferOwnership(
 
   if (!editorPermission) {
     throw new Error(
-      "can only transfer ownership to users who are already an editor"
+      "can only transfer ownership to users who are already an editor",
     );
   }
 

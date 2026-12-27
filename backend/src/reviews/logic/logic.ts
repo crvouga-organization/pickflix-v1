@@ -87,47 +87,39 @@ export class ReviewLogic {
     userId?: UserId;
     reviewId: ReviewId;
   }) {
-    const [
-      [review],
-      [reviewVote],
-      reviewVoteCount,
-      reviewUpVoteCount,
-    ] = await Promise.all([
-      this.reviewRepository.find({
-        id: reviewId,
-      }),
-      this.reviewVoteRepository.find({
-        reviewId,
-        userId,
-      }),
-      this.reviewVoteRepository.count({
-        reviewId,
-      }),
-      this.reviewVoteRepository.count({
-        reviewId,
-        voteValue: ReviewVoteValue.UP,
-      }),
-    ]);
+    const [[review], [reviewVote], reviewVoteCount, reviewUpVoteCount] =
+      await Promise.all([
+        this.reviewRepository.find({
+          id: reviewId,
+        }),
+        this.reviewVoteRepository.find({
+          reviewId,
+          userId,
+        }),
+        this.reviewVoteRepository.count({
+          reviewId,
+        }),
+        this.reviewVoteRepository.count({
+          reviewId,
+          voteValue: ReviewVoteValue.UP,
+        }),
+      ]);
 
     if (!review) {
       throw new Error("Review does not exists.");
     }
 
-    const [
-      [author],
-      authorReviewCount,
-      mediaReviewCount,
-      tmdbData,
-    ] = await Promise.all([
-      this.userRepository.find([{ id: review.authorId }]),
-      this.reviewRepository.count({ authorId: review.authorId }),
-      this.reviewRepository.count({
-        mediaId: review.mediaId,
-      }),
-      this.mediaLogic.requestTmdbData({
-        mediaId: review.mediaId,
-      }),
-    ]);
+    const [[author], authorReviewCount, mediaReviewCount, tmdbData] =
+      await Promise.all([
+        this.userRepository.find([{ id: review.authorId }]),
+        this.reviewRepository.count({ authorId: review.authorId }),
+        this.reviewRepository.count({
+          mediaId: review.mediaId,
+        }),
+        this.mediaLogic.requestTmdbData({
+          mediaId: review.mediaId,
+        }),
+      ]);
 
     return {
       review,
@@ -166,7 +158,7 @@ export class ReviewLogic {
         this.getAggregation({
           reviewId: review.id,
           userId,
-        })
+        }),
       ),
     );
 
@@ -288,9 +280,10 @@ export class ReviewLogic {
       mediaId,
     });
 
-    const ratingAverage = Object.entries(ratingFrequency)
-      .map(([rating, frequency]) => Number(rating) * frequency)
-      .reduce((a, b) => a + b, 0) / Math.max(ratingCount, 1);
+    const ratingAverage =
+      Object.entries(ratingFrequency)
+        .map(([rating, frequency]) => Number(rating) * frequency)
+        .reduce((a, b) => a + b, 0) / Math.max(ratingCount, 1);
 
     return {
       ratingCount,

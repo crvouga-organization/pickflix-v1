@@ -47,7 +47,7 @@ const selectors = {
 
 const actions = {
   setMarkedListIds: createAction<{ [listId: string]: string }>(
-    name + "/SET_MARKED_LIST_IDS"
+    name + "/SET_MARKED_LIST_IDS",
   ),
   toggle: createAction(
     name + "/TOGGLE",
@@ -56,7 +56,7 @@ const actions = {
         listId,
         mediaId,
       },
-    })
+    }),
   ),
 };
 

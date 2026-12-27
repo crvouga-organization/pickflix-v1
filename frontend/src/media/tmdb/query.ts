@@ -36,14 +36,14 @@ export const getTmdbMovieReviews = async ({
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
 
 export const getTmdbConfiguration = async () => {
   const { data } = await BackendAPI.get<TmdbConfiguration>(
-    "/api/tmdb/configuration"
+    "/api/tmdb/configuration",
   );
   return data;
 };
@@ -55,7 +55,7 @@ export const getPopularMovies = async ({ page }: { page?: number } = {}) => {
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -67,7 +67,7 @@ export const getPopularPersons = async ({ page }: { page?: number } = {}) => {
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -79,7 +79,7 @@ export const getUpcomingMovies = async ({ page }: { page?: number } = {}) => {
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -93,7 +93,7 @@ export const getTopRatedMovies = async ({ page }: { page?: number } = {}) => {
         "vote_count.gte": 8000,
         "vote_average.gte": 8.0,
       },
-    }
+    },
   );
   return data;
 };
@@ -105,7 +105,7 @@ export const getNowPlayingMovies = async ({ page }: { page?: number } = {}) => {
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -123,7 +123,7 @@ export const getMoviesSimilar = async ({
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -141,7 +141,7 @@ export const getMoviesRecommendations = async ({
       params: {
         page,
       },
-    }
+    },
   );
   return data;
 };
@@ -166,14 +166,14 @@ export const getSearchMovies = async ({
         query,
         page,
       },
-    }
+    },
   );
   return data;
 };
 
 export const getMovie = async ({ mediaId }: { mediaId: MediaId }) => {
   const { data } = await BackendAPI.get<MovieDetails>(
-    `/api/tmdb/movie/${mediaId.tmdbMediaId}`
+    `/api/tmdb/movie/${mediaId.tmdbMediaId}`,
   );
 
   return data;
@@ -185,14 +185,14 @@ export const useQueryMovie = ({ mediaId }: { mediaId: MediaId }) => {
 
 export const getPerson = async ({ mediaId }: { mediaId: MediaId }) => {
   const { data } = await BackendAPI.get<PersonDetailsResponse>(
-    `/api/tmdb/person/${mediaId.tmdbMediaId}`
+    `/api/tmdb/person/${mediaId.tmdbMediaId}`,
   );
   return data;
 };
 
 export const getTv = async ({ mediaId }: { mediaId: MediaId }) => {
   const { data } = await BackendAPI.get<unknown>(
-    `/api/tmdb/tv/${mediaId.tmdbMediaId}`
+    `/api/tmdb/tv/${mediaId.tmdbMediaId}`,
   );
   return data;
 };
@@ -214,7 +214,7 @@ export const useQueryMovieSearch = ({
   page?: number;
 }) => {
   return useQuery(["movie", "search", text, page], () =>
-    getSearchMovies({ query: text, page })
+    getSearchMovies({ query: text, page }),
   );
 };
 
@@ -227,6 +227,6 @@ const makeGetTmdbReviewsQueryKey = ({ mediaId }: { mediaId: MediaId }) => [
 export const useQueryTmdbReviews = ({ mediaId }: { mediaId: MediaId }) => {
   return useInfiniteQueryPagination(
     makeGetTmdbReviewsQueryKey({ mediaId }),
-    ({ lastPage }) => getTmdbMovieReviews({ mediaId, page: lastPage })
+    ({ lastPage }) => getTmdbMovieReviews({ mediaId, page: lastPage }),
   );
 };

@@ -14,7 +14,7 @@ type Props = {
 };
 
 const resultToTag = (
-  result: PersonResult | CompanyResult | KeywordResult
+  result: PersonResult | CompanyResult | KeywordResult,
 ): IDiscoverTag => {
   switch (result.type) {
     case "company":
@@ -62,7 +62,7 @@ export default ({ searchQuery, searchFilter, onClick }: Props) => {
         {discoverState.nonActiveTags
           .filter(
             (tag) =>
-              !searchFilter || searchFilterToTagType(searchFilter) === tag.type
+              !searchFilter || searchFilterToTagType(searchFilter) === tag.type,
           )
           .map((tag) => (
             <DiscoverTagListItem

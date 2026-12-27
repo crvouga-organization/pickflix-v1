@@ -68,7 +68,7 @@ export const useCreateListWithListItemsFormState = () => {
   const dispatch = useDispatch();
   const actions = bindActionCreators(
     createListWithListItemsForm.actions,
-    dispatch
+    dispatch,
   );
   const slice = useSelector(createListWithListItemsForm.selectors.slice);
 

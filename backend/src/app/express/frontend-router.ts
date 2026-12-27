@@ -8,7 +8,7 @@ const FRONTEND_BUILD_PATH = path.join(
   "..",
   "..",
   "frontend",
-  "dist"
+  "dist",
 );
 
 export const useFrontendRouter = () => async (app: Application) => {

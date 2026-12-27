@@ -29,7 +29,7 @@ export async function addAutoLists(this: ListLogic, { user }: { user: User }) {
 
 export async function aggergateAutoList(
   this: ListLogic,
-  autoList: AutoList
+  autoList: AutoList,
 ): Promise<AutoListAggergation> {
   const [listItems, listItemCount, [owner]] = await Promise.all([
     this.getListItemAggergations(
@@ -39,7 +39,7 @@ export async function aggergateAutoList(
       {
         page: 1,
         pageSize: 4,
-      }
+      },
     ),
     this.listItemRepository.count([{ listId: autoList.id }]),
     this.userRepository.find([{ id: autoList.ownerId }]),
@@ -61,12 +61,12 @@ export async function getAutoListAggergations(
       }
     | {
         ownerId: UserId;
-      }
+      },
 ) {
   const autoLists = await this.autoListRepository.find(spec);
 
   const autoListAggergations = await Promise.all(
-    autoLists.map((autoList) => this.aggergateAutoList(autoList))
+    autoLists.map((autoList) => this.aggergateAutoList(autoList)),
   );
 
   return autoListAggergations;
@@ -74,7 +74,7 @@ export async function getAutoListAggergations(
 
 export async function getAutoList(
   this: ListLogic,
-  autoListInfo: { key: AutoListKeys; ownerId: UserId }
+  autoListInfo: { key: AutoListKeys; ownerId: UserId },
 ) {
   const [found] = await this.autoListRepository.find(autoListInfo);
 

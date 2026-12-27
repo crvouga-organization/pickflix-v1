@@ -25,7 +25,7 @@ export default ({ user }: { user: User }) => {
 
   const handleForgotPassword = () => {
     history.push(
-      `/auth?emailAddress=${user.emailAddress}&forgotPasswordFlag=1`
+      `/auth?emailAddress=${user.emailAddress}&forgotPasswordFlag=1`,
     );
   };
 

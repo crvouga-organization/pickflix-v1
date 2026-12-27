@@ -17,18 +17,10 @@ export type TmdbMedia = {
 };
 
 export type SizesKey =
-  | "profileSizes"
-  | "posterSizes"
-  | "backdropSizes"
-  | "stillSizes"
-  | "logoSizes";
+  "profileSizes" | "posterSizes" | "backdropSizes" | "stillSizes" | "logoSizes";
 
 export type PathKey =
-  | "profilePath"
-  | "posterPath"
-  | "logoPath"
-  | "backdropPath"
-  | "stillPath";
+  "profilePath" | "posterPath" | "logoPath" | "backdropPath" | "stillPath";
 
 export const pathKeyToSizesKey = {
   backdropPath: "backdropSizes",

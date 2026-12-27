@@ -15,7 +15,7 @@ describe("review logic", () => {
       makeReviewFake({
         authorId: user.id,
         mediaId: makeMediaIdFake({ tmdbMediaId: castTmdbMediaId(n) }),
-      })
+      }),
     );
 
     const added = await reviewLogic.addReviews(reviewsByUser);
@@ -29,14 +29,14 @@ describe("review logic", () => {
     const users = [1, 2, 3].map(() =>
       makeUserFake({
         id: castUserId(makeId()),
-      })
+      }),
     );
     const mediaId = makeMediaIdFake();
     const reviewsForMedia = users.map((user) =>
       makeReviewFake({
         authorId: user.id,
         mediaId,
-      })
+      }),
     );
 
     const added = await reviewLogic.addReviews(reviewsForMedia);
@@ -56,7 +56,7 @@ describe("review logic", () => {
       makeReviewFake({
         authorId: user.id,
         mediaId,
-      })
+      }),
     );
     expect.assertions(1);
     try {

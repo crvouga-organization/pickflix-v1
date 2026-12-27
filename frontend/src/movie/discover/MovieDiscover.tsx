@@ -8,7 +8,8 @@ import useDiscoverState from "../../discover/redux/useDiscoverState";
 import {
   MovieCredit,
   MovieCredits,
-  MovieDetails, MovieKeywords
+  MovieDetails,
+  MovieKeywords,
 } from "../../media/tmdb/types";
 
 type Props = {
@@ -34,11 +35,11 @@ const creditsToPeopleTags = (credits: MovieCredits): IDiscoverTag[] =>
   R.uniqBy(
     R.sort(
       [...credits.crew, ...credits.cast],
-      (a, b) => (b.popularity ?? 0) - (a.popularity ?? 0)
+      (a, b) => (b.popularity ?? 0) - (a.popularity ?? 0),
     )
       .map(creditToWithPeopleTag)
       .slice(0, 100),
-    (tag) => tag.id
+    (tag) => tag.id,
   );
 
 const keywordsToWithKeywordsTags = (keywords: MovieKeywords): IDiscoverTag[] =>

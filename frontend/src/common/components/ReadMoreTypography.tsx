@@ -35,7 +35,7 @@ export default (props: Props) => {
 
   const [isIn, setIsIn] = useState(false);
   const headTextWithTrail = `${dropLast((headText as string).split(""), 1).join(
-    ""
+    "",
   )}...`;
 
   if (headText.length === text.length) {

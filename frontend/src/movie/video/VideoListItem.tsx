@@ -138,7 +138,7 @@ export const MovieVideoListItem = ({
   selected?: boolean;
   video: MovieVideo;
 }) => {
-  const videoKey = video?.key
+  const videoKey = video?.key;
   return (
     <VideoListItem
       selected={selected}

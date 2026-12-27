@@ -6,13 +6,13 @@ import { DiscoverMovieQueryParams, MovieListResult } from "./query/types";
 
 export default (
   discoverMovieParams: DiscoverMovieQueryParams,
-  config?: InfiniteQueryConfig<Paginated<MovieListResult>>
+  config?: InfiniteQueryConfig<Paginated<MovieListResult>>,
 ) => {
   return useInfiniteQueryPagination(
     queryKeys.discoverMovie(discoverMovieParams),
     ({ lastPage }) => {
       return getDiscoverMovie({ ...discoverMovieParams, page: lastPage });
     },
-    config
+    config,
   );
 };

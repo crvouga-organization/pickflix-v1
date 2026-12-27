@@ -36,9 +36,8 @@ const initialState: HomePageUiState = {
 const slice = (state: AppState) => state[name];
 const selectors = {
   slice,
-  tabIndex: createSelector(
-    [slice],
-    (slice) => Math.max(0, tabOrder.indexOf(slice.tabValue)),
+  tabIndex: createSelector([slice], (slice) =>
+    Math.max(0, tabOrder.indexOf(slice.tabValue)),
   ),
 };
 

@@ -9,7 +9,7 @@ import {
 export interface ITmdbDiscoverTagsRepository {
   find(
     spec: Partial<TmdbDiscoverTags>,
-    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>
+    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>,
   ): Promise<TmdbDiscoverTags[]>;
 
   remove(id: TmdbDiscoverTagsId): Promise<void>;
@@ -17,8 +17,7 @@ export interface ITmdbDiscoverTagsRepository {
   add(discoverTags: TmdbDiscoverTags): Promise<void>;
 }
 
-export class TmdbDiscoverTagsRepositoryHashMap
-  implements ITmdbDiscoverTagsRepository {
+export class TmdbDiscoverTagsRepositoryHashMap implements ITmdbDiscoverTagsRepository {
   repository: GenericRepositoryHashMap<TmdbDiscoverTagsId, TmdbDiscoverTags>;
 
   constructor() {
@@ -30,7 +29,7 @@ export class TmdbDiscoverTagsRepositoryHashMap
 
   async find(
     spec: Partial<TmdbDiscoverTags>,
-    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>
+    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>,
   ) {
     return await this.repository.find([spec], options);
   }
@@ -44,8 +43,7 @@ export class TmdbDiscoverTagsRepositoryHashMap
   }
 }
 
-export class TmdbDiscoverTagsRepositoryFileSystem
-  implements ITmdbDiscoverTagsRepository {
+export class TmdbDiscoverTagsRepositoryFileSystem implements ITmdbDiscoverTagsRepository {
   repository: GenericRepositoryFileSystem<TmdbDiscoverTagsId, TmdbDiscoverTags>;
 
   constructor(filePath: string) {
@@ -57,7 +55,7 @@ export class TmdbDiscoverTagsRepositoryFileSystem
 
   async find(
     spec: Partial<TmdbDiscoverTags>,
-    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>
+    options?: GenericRepositoryQueryOptions<TmdbDiscoverTags>,
   ) {
     return await this.repository.find([spec], options);
   }

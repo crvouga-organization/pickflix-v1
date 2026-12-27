@@ -23,6 +23,6 @@ export const renderText = (videos: MovieVideo[]) => {
     .map(renderNameNumberPair)
     .flatMap(
       (element: JSX.Element, index: number, elementArray: JSX.Element[]) =>
-        index === elementArray.length - 1 ? [element] : [element, " • "]
+        index === elementArray.length - 1 ? [element] : [element, " • "],
     );
 };

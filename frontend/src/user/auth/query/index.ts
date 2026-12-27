@@ -31,7 +31,7 @@ export type PostUserWithPasswordParams = {
 };
 
 export const postUserWithPassword = async (
-  params: PostUserWithPasswordParams
+  params: PostUserWithPasswordParams,
 ) => {
   const { data } = await BackendAPI.post<User>("/api/users/password", params);
   return data;

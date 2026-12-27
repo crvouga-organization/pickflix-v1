@@ -5,11 +5,10 @@ import { lists } from "./lists";
 import { permissions } from "./permissions";
 import { Dependencies } from "./types";
 
-export const useListsRouter = (dependencies: Dependencies) => (
-  router: express.IRouter
-) => {
-  permissions(dependencies)(router);
-  lists(dependencies)(router);
-  listItems(dependencies)(router);
-  autoLists(dependencies)(router);
-};
+export const useListsRouter =
+  (dependencies: Dependencies) => (router: express.IRouter) => {
+    permissions(dependencies)(router);
+    lists(dependencies)(router);
+    listItems(dependencies)(router);
+    autoLists(dependencies)(router);
+  };

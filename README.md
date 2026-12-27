@@ -7,30 +7,15 @@ Production: https://pickflix.chrisvouga.dev
 
 ## Ownership and hosting
 
-This repository owns application code, database migrations, the production image,
-validation, its hosting manifest and its secrets. `hosting.json` declares the
-`pickflix` Railway service (hostname, port, health path, plain configuration and
-the secret names it receives). `.github/workflows/deploy.yml` runs Pickflix's
-`Required` check on every push to `master`, then calls the platform's reusable
-[app workflow](https://github.com/crvouga-organization/personal/blob/main/packages/infra/app/README.md),
-which builds the image and applies this repository's own OpenTofu state. Redeploy
-the current `master` with `gh workflow run deploy.yml`.
+The [deployment workflow](.github/workflows/deploy.yml) builds the Docker
+image on `master` and applies a saved [OpenTofu plan](infra/) for this
+repository's Railway project, DNS and PostgreSQL database. Run the workflow
+manually on `master` to redeploy. [The manifest](hosting.json) declares
+the hostname, health path, port, configuration and application secret names.
 
-The shared platform at
-[crvouga-organization/personal](https://github.com/crvouga-organization/personal)
-provides the database, Railway hosting, domain/DNS and secret delivery; it knows
-nothing Pickflix-specific and must not reconcile the application's tables.
-
-Secrets live in this repository's own Vault documents
-`secret/apps/crvouga-organization/pickflix-v1/{dev,prd}`. Production reads
-`TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`, `PICKFLIX_SECRET`,
-`PICKFLIX_SESSION_SECRET` and `RESEND_API_KEY` from `.../prd`; `DATABASE_URL`
-comes from the platform's `secret/platform/prd`. Change a value with an operator
-Vault login, then redeploy:
-
-```sh
-vault kv patch -mount=secret apps/crvouga-organization/pickflix-v1/prd NAME=-
-```
+Supply `TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`, `PICKFLIX_SECRET`,
+`PICKFLIX_SESSION_SECRET` and `RESEND_API_KEY` as repository secrets.
+OpenTofu provides `DATABASE_URL` from the dedicated database role.
 
 ## Database migrations
 
@@ -46,13 +31,7 @@ when a publication such as `powersync` includes all tables. Null or duplicate ID
 abort the transaction without rewriting data. All DDL is confined to `pickflix`;
 application connections use `search_path=pickflix` without a `public` fallback.
 The database role must own existing Pickflix tables and have permission to create
-its schema and objects. Production currently uses the shared owner credential.
-
-Before the ownership handoff, apply the platform change that forgets the old
-schema resources with `destroy = false`; it preserves the schema and all rows.
-Do not run the old Atlas desired state after the app's primary keys are installed:
-it would attempt to remove them. Application startup then adopts the existing
-schema and applies the missing keys. No data export or reset is needed.
+its schema and objects.
 
 ## Local development
 
@@ -66,7 +45,7 @@ Provide runtime variables without committing values:
 - `TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`
 - `RESEND_API_KEY`; `EMAIL_FROM` must use a verified Resend domain.
 - `PICKFLIX_SECRET`, `PICKFLIX_SESSION_SECRET`: independent app/session secrets,
-  kept in this repository's Vault documents (see above).
+  stored separately for local development and production.
 - `NODE_ENV=production`, `PORT=9000`, `REPOSITORY_IMPLEMENTATION=postgres`
 
 Development and unit tests retain their disposable database setup helpers.

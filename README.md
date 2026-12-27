@@ -7,15 +7,9 @@ Production: https://pickflix.chrisvouga.dev
 
 ## Ownership and hosting
 
-The [deployment workflow](.github/workflows/deploy.yml) builds the Docker
-image on `master` and applies a saved [OpenTofu plan](infra/) for this
-repository's Railway project, DNS and PostgreSQL database. Run the workflow
-manually on `master` to redeploy. [The manifest](hosting.json) declares
-the hostname, health path, port, configuration and application secret names.
+[Deploy](.github/workflows/deploy.yml) calls the [shared hosting workflow](https://github.com/crvouga-organization/personal/tree/main/packages/infra/tofu/hosting) on pushes to `master` or a manual run from that branch. [The manifest](hosting.json) declares the build, hostname, health path, port, configuration and secret names.
 
-Supply `TMDB_API_READ_ACCESS_TOKEN`, `YOUTUBE_API_KEY`, `PICKFLIX_SECRET`,
-`PICKFLIX_SESSION_SECRET` and `RESEND_API_KEY` as repository secrets.
-OpenTofu provides `DATABASE_URL` from the dedicated database role.
+Supply application secrets through the protected project inputs. The central operator manages the dedicated database role and injects `DATABASE_URL`. The image release has no database administration credentials.
 
 ## Database migrations
 
